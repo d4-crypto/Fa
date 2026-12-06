@@ -1,0 +1,25 @@
+{
+  "id": "web-db-user",
+  "name": "Web App (db,user)",
+  "description": "Full-stack AL FAREEQ security services CRM (dashboard + hardened API)",
+  "capabilities": [
+    "server",
+    "db",
+    "user"
+  ],
+  "files": [
+    "package.json",
+    "drizzle/schema.ts",
+    "server/db.ts",
+    "server/routers.ts",
+    "server/alfareeqApi.ts",
+    "client/index.html",
+    "server/auth.logout.test.ts",
+    "server/alfareeqApi.test.ts"
+  ],
+  "source": {
+    "repository": "manus-ai/manus-sandbox",
+    "commit": "96caae59caace79529e4b3c3a32234cddd3e8411",
+    "path": "sandbox/templates/web-dev-templates/templates/web-db-user"
+  }
+}

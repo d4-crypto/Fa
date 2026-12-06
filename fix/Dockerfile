@@ -1,0 +1,15 @@
+FROM node:22-bookworm-slim
+WORKDIR /app
+RUN corepack enable && corepack prepare pnpm@10.18.0 --activate
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN CI=1 pnpm install --frozen-lockfile
+COPY . .
+RUN pnpm build
+
+ENV NODE_ENV=production
+ENV PORT=3000
+EXPOSE 3000
+
+# AL_FAREEQ_TOKEN_SECRET and AL_FAREEQ_ADMIN_PASSWORD must be provided by the
+# deployment: the server refuses to start in production without them.
+CMD ["node", "dist/index.js"]

@@ -1,0 +1,2867 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>الفريق الأمني — AL FAREEQ SECURITY SERVICES | B2B CRM</title>
+  <!-- Google Fonts: Rubik Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <!-- Chart.js for the executive analytics layer -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1"></script>
+  <!-- SheetJS: client-side parsing only; the server remains the source of truth -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Rubik', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#060D1D',
+              900: '#0B1A36',
+              800: '#0E2347',
+              700: '#132C58',
+              600: '#1D3D75',
+            },
+            gold: {
+              200: '#FBF0C9',
+              300: '#F7E29C',
+              400: '#E5C65C',
+              500: '#D4AF37',
+              600: '#AA8220',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* نظام التصميم والهوية البصرية المتطورة لـ "الفريق الأمني" */
+    :root {
+      --bg-app: #F3F5F9;
+      --bg-surface: rgba(255, 255, 255, 0.92);
+      --bg-surface-solid: #FFFFFF;
+      --bg-surface-alt: rgba(241, 245, 249, 0.90);
+      --bg-glass-card: linear-gradient(145deg, rgba(255, 255, 255, 0.97) 0%, rgba(248, 250, 252, 0.86) 100%);
+      --text-primary: #0B1A36;
+      --text-secondary: #475569;
+      --text-muted: #94A3B8;
+      --border-color: rgba(11, 26, 54, 0.08);
+      --border-gold: rgba(212, 175, 55, 0.45);
+      --shadow-bento: 0 10px 30px -6px rgba(11, 26, 54, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+      --bento-1: linear-gradient(135deg, #FFF9E6 0%, #FDF2CC 100%);
+      --bento-2: linear-gradient(135deg, #EEF4FF 0%, #DCE8FF 100%);
+      --bento-3: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+      --bento-4: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%);
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #060D1D;
+      --bg-surface: rgba(11, 26, 54, 0.78);
+      --bg-surface-solid: #0B1A36;
+      --bg-surface-alt: rgba(14, 35, 71, 0.82);
+      --bg-glass-card: linear-gradient(145deg, rgba(14, 35, 71, 0.86) 0%, rgba(11, 26, 54, 0.72) 100%);
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #64748B;
+      --border-color: rgba(212, 175, 55, 0.24);
+      --border-gold: rgba(212, 175, 55, 0.45);
+      --shadow-bento: 0 14px 36px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(247, 226, 156, 0.09);
+
+      --bento-1: radial-gradient(circle at top right, rgba(212, 175, 55, 0.18), rgba(11, 26, 54, 0.92) 70%);
+      --bento-2: radial-gradient(circle at top right, rgba(56, 189, 248, 0.16), rgba(11, 26, 54, 0.92) 70%);
+      --bento-3: radial-gradient(circle at top right, rgba(16, 185, 129, 0.16), rgba(11, 26, 54, 0.92) 70%);
+      --bento-4: radial-gradient(circle at top right, rgba(247, 226, 156, 0.16), rgba(11, 26, 54, 0.92) 70%);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Rubik', sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+      /* هامش سفلي كافٍ تماماً لمنع تغطية المحتوى بشريط التنقل السفلي على الجوال */
+      padding-bottom: 132px;
+      position: relative;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .ambient-orb-1 {
+      position: absolute;
+      top: -120px;
+      right: -80px;
+      width: 460px;
+      height: 460px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+      filter: blur(50px);
+    }
+    .ambient-orb-2 {
+      position: absolute;
+      bottom: 8%;
+      left: -120px;
+      width: 520px;
+      height: 520px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(29, 61, 117, 0.24) 0%, transparent 70%);
+      filter: blur(60px);
+    }
+
+    .bento-card {
+      background: var(--bg-glass-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-color);
+      border-radius: 28px;
+      box-shadow: var(--shadow-bento);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .bento-card:hover {
+      border-color: var(--border-gold);
+    }
+
+    .bento-stat-1 { background: var(--bento-1); }
+    .bento-stat-2 { background: var(--bento-2); }
+    .bento-stat-3 { background: var(--bento-3); }
+    .bento-stat-4 { background: var(--bento-4); }
+
+    .surface-alt {
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+    }
+
+    .gold-gradient {
+      background: linear-gradient(135deg, #D4AF37 0%, #F7E29C 52%, #AA8220 100%);
+    }
+
+    .navy-hero-gradient {
+      background: linear-gradient(150deg, #09152B 0%, #0E2347 52%, #132C58 100%);
+    }
+
+    .gold-text-gradient {
+      background: linear-gradient(135deg, #FBF0C9 0%, #E5C65C 48%, #D4AF37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* في الوضع النهاري يكون التدرج الذهبي أعمق لضمان وضوح القراءة */
+    [data-theme="light"] .gold-text-gradient-adaptive {
+      background: linear-gradient(135deg, #8A6510 0%, #B88A1E 50%, #0B1A36 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    [data-theme="dark"] .gold-text-gradient-adaptive {
+      background: linear-gradient(135deg, #FBF0C9 0%, #F7E29C 45%, #D4AF37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .rotating-stamp {
+      animation: spinSlow 24s linear infinite;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .shake-anim {
+      animation: shakeError 0.4s ease-in-out;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.35);
+      border-radius: 999px;
+    }
+
+    .city-pin {
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: center;
+    }
+    .city-pin:hover {
+      transform: scale(1.22);
+    }
+    .city-pin.active .pin-pulse {
+      animation: pinRipple 1.6s infinite ease-out;
+    }
+    @keyframes pinRipple {
+      0% { r: 6; opacity: 0.95; }
+      100% { r: 22; opacity: 0; }
+    }
+
+    .sheet-backdrop {
+      background: rgba(6, 13, 29, 0.78);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .sheet-panel {
+      transform: translateY(100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sheet-backdrop.open .sheet-panel {
+      transform: translateY(0);
+    }
+    @media (min-width: 768px) {
+      .sheet-panel {
+        transform: translateY(24px) scale(0.97);
+        opacity: 0;
+        transition: transform 0.25s ease, opacity 0.25s ease;
+      }
+      .sheet-backdrop.open .sheet-panel {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+
+    /* ==================== EXECUTIVE ANALYTICS LAYER ==================== */
+    .analytics-shell { position: relative; overflow: hidden; }
+    .analytics-shell::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 100% 0%, rgba(212,175,55,.10), transparent 32%),
+                  radial-gradient(circle at 0% 100%, rgba(56,189,248,.07), transparent 28%);
+    }
+    .analytics-filter { min-height: 44px; color: var(--text-primary); }
+    .analytics-filter option { background: var(--bg-surface-solid); color: var(--text-primary); }
+    .analytics-chart-wrap { position: relative; height: 280px; }
+    .analytics-chart-wrap.tall { height: 330px; }
+    .analytics-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+    .analytics-table th { color: var(--text-muted); font-size: 11px; font-weight: 800; padding: 11px 12px; border-bottom: 1px solid var(--border-color); white-space: nowrap; cursor: pointer; }
+    .analytics-table th:hover { color: var(--text-primary); }
+    .analytics-table td { padding: 12px; font-size: 12px; border-bottom: 1px solid var(--border-color); }
+    .analytics-table tbody tr:hover { background: rgba(212,175,55,.06); }
+    .analytics-table tbody tr:last-child td { border-bottom: 0; }
+    .chart-legend-dot { width: 8px; height: 8px; border-radius: 99px; display: inline-block; }
+    .analytics-kpi { min-height: 118px; }
+    .analytics-kpi-value { font-variant-numeric: tabular-nums; }
+    @media (max-width: 640px) { .analytics-chart-wrap, .analytics-chart-wrap.tall { height: 245px; } .analytics-table { min-width: 620px; } }
+    @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+    .admin-company-row, .admin-user-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px; border:1px solid var(--border-color); border-radius:18px; background:var(--bg-surface-alt); }
+    .admin-row-actions { display:flex; flex-wrap:wrap; gap:6px; }
+    .admin-row-actions button { min-width:34px; min-height:34px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-navy-900">
+
+  <!-- ==================== AUTHENTICATION GATE ==================== -->
+  <div id="authOverlay" class="fixed inset-0 z-50 bg-[#060D1D]/95 backdrop-blur-2xl flex items-center justify-center p-4">
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-gold-500/15 blur-3xl pointer-events-none"></div>
+    <form id="authCard" onsubmit="submitLogin(event)" class="w-full max-w-sm navy-hero-gradient border border-gold-500/40 rounded-[34px] p-6 sm:p-7 text-center text-white shadow-2xl relative z-10 space-y-5">
+      <img src="IMG_3401.png" alt="شعار AL FAREEQ SECURITY SERVICES" class="w-28 h-32 object-contain mx-auto drop-shadow-[0_12px_24px_rgba(212,175,55,0.28)]" />
+      <div class="space-y-1"><h2 class="text-2xl font-black gold-text-gradient">بوابة الفريق الأمني</h2><p class="text-xs text-slate-300">سجّل الدخول للوصول إلى بيانات المنشآت والعمليات</p></div>
+      <div class="space-y-3 text-right" dir="rtl">
+        <label class="block text-xs font-bold">البريد الإلكتروني أو اسم المستخدم<input id="loginIdentifier" autocomplete="username" required class="mt-1.5 w-full px-4 py-3 rounded-2xl bg-white/10 border border-white/10 text-white placeholder:text-slate-400 focus:outline-none focus:border-gold-400" /></label>
+        <label class="block text-xs font-bold">كلمة المرور<input id="loginPassword" type="password" autocomplete="current-password" required class="mt-1.5 w-full px-4 py-3 rounded-2xl bg-white/10 border border-white/10 text-white placeholder:text-slate-400 focus:outline-none focus:border-gold-400" /></label>
+      </div>
+      <p id="authError" role="alert" class="text-xs text-rose-300 min-h-4"></p>
+      <button id="loginButton" type="submit" class="w-full py-3 rounded-2xl gold-gradient text-navy-950 font-black shadow-lg">تسجيل الدخول</button>
+      <p class="text-[10px] text-slate-400">تتم المصادقة والتحقق من الصلاحيات على الخادم</p>
+    </form>
+  </div>
+
+  <!-- Ambient Background Glow Orbs -->
+  <div class="ambient-bg">
+    <div class="ambient-orb-1"></div>
+    <div class="ambient-orb-2"></div>
+  </div>
+
+  <!-- ==================== TOP APP BAR (MOBILE-OPTIMIZED) ==================== -->
+  <header class="sticky top-0 z-30 pt-2 px-2.5 sm:px-4">
+    <div class="max-w-6xl mx-auto bento-card !rounded-2xl px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Identity with New 3D Metallic Gold Shield Logo -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-11 shrink-0 drop-shadow"><img src="IMG_3401.png" alt="شعار AL FAREEQ SECURITY SERVICES" class="w-full h-full object-contain" /></div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-black text-sm sm:text-lg tracking-tight truncate">الفريق الأمني</h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-gold-500/15 text-gold-600 dark:text-gold-300 border border-gold-500/30">AL FAREEQ</span>
+          </div>
+          <p class="text-[10px] sm:text-[11px] text-[var(--text-secondary)] truncate">عمليات التسويق الأمني B2B</p>
+        </div>
+      </div>
+
+      <!-- Compact Mobile-Safe Actions -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Cloud Sync Status Pill -->
+        <button onclick="syncFromDatabase(true)" id="syncStatusBadge" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[10px] sm:text-[11px] font-bold surface-alt hover:border-gold-500/60 transition" title="مزامنة سحابية فورية">
+          <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="syncText" class="hidden xs:inline sm:inline">متصل</span>
+          <i id="manualSyncIcon" class="ph-bold ph-arrows-clockwise text-xs text-gold-500"></i>
+        </button>
+
+        <!-- Add Facility Quick Button -->
+        <button id="addFacilityBtn" onclick="openAddFacilityModal()" class="w-8 h-8 sm:w-auto sm:px-3.5 sm:py-2 rounded-full gold-gradient text-navy-950 hover:opacity-95 transition flex items-center justify-center gap-1 text-xs font-extrabold shadow-sm" title="إضافة منشأة جديدة">
+          <i class="ph-bold ph-plus text-sm"></i>
+          <span class="hidden md:inline">منشأة</span>
+        </button>
+
+        <!-- Theme Toggle Pill -->
+        <button onclick="toggleTheme()" id="themeToggleBtn" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full surface-alt hover:border-gold-500/60 transition flex items-center justify-center text-[var(--text-primary)]" title="تبديل المظهر">
+          <i id="themeIcon" class="ph-bold ph-sun text-sm sm:text-base text-gold-400"></i>
+        </button>
+
+        <!-- Manual Lock Button -->
+        <button onclick="lockPlatformNow()" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full surface-alt hover:border-gold-500/60 transition flex items-center justify-center text-gold-500" title="قفل المنصة">
+          <i class="ph-bold ph-lock-key text-sm sm:text-base"></i>
+        </button>
+
+        <!-- Notifications Shortcut -->
+        <button onclick="switchTab('activity')" class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full surface-alt hover:border-gold-500/60 transition flex items-center justify-center text-[var(--text-primary)]" title="سجل العمليات">
+          <i class="ph-bold ph-bell text-sm sm:text-base"></i>
+          <span id="notifBadge" class="absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full gold-gradient text-navy-950 text-[9px] font-black flex items-center justify-center shadow">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== MARQUEE TICKER ==================== -->
+    <div class="max-w-6xl mx-auto mt-2 overflow-hidden rounded-full border border-gold-500/20 bg-[var(--bg-surface)]/80 backdrop-blur-md py-1.5 px-3">
+      <div class="marquee-track flex items-center gap-6 text-[11px] font-bold text-[var(--text-secondary)]">
+        <span class="flex items-center gap-2"><span class="text-gold-500">✦</span> حراسات مدنية معتمدة</span>
+        <span class="flex items-center gap-2"><span class="text-gold-500">✦</span> أنظمة سلامة مهنية</span>
+        <span class="flex items-center gap-2"><span class="text-gold-500">✦</span> استجابة فورية 24/7</span>
+        <span class="flex items-center gap-2"><span class="text-gold-500">✦</span> تغطية شاملة للمملكة</span>
+        <span class="flex items-center gap-2"><span class="text-gold-500">✦</span> كوادر سعودية مدربة ومؤهلة</span>
+        <span class="flex items-center gap-2"><span class="text-gold-500">✦</span> مزامنة سحابية فورية لفريق المبيعات</span>
+        <!-- Duplicate for seamless loop -->
+        <span class="flex items-center gap-2"><span class="text-gold-500">✦</span> حراسات مدنية معتمدة</span>
+        <span class="flex items-center gap-2"><span class="text-gold-500">✦</span> أنظمة سلامة مهنية</span>
+        <span class="flex items-center gap-2"><span class="text-gold-500">✦</span> استجابة فورية 24/7</span>
+        <span class="flex items-center gap-2"><span class="text-gold-500">✦</span> تغطية شاملة للمملكة</span>
+        <span class="flex items-center gap-2"><span class="text-gold-500">✦</span> كوادر سعودية مدربة ومؤهلة</span>
+        <span class="flex items-center gap-2"><span class="text-gold-500">✦</span> مزامنة سحابية فورية لفريق المبيعات</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="max-w-6xl mx-auto px-3 sm:px-4 pt-3.5 space-y-5 relative z-10">
+
+    <!-- ==================== TAB 1: HOME DASHBOARD ==================== -->
+    <section id="view-home" class="space-y-5">
+
+      <!-- UPGRADED EXECUTIVE WELCOME CARD (RED-CIRCLED CARD REDESIGN) -->
+      <div class="bento-card p-5 sm:p-6 relative overflow-hidden border-gold-500/35">
+        <!-- Subtle Golden Radial Glow Inside Card -->
+        <div class="absolute -top-16 -left-16 w-48 h-48 rounded-full bg-gold-500/15 blur-2xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-64 h-1 bg-gradient-to-l from-gold-500/60 via-gold-300/30 to-transparent"></div>
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
+          <!-- Executive Greeting with Matching Gold Gradient Typography -->
+          <div class="flex items-start sm:items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl navy-hero-gradient border border-gold-500/45 flex items-center justify-center shrink-0 shadow-lg">
+              <i class="ph-fill ph-crown text-2xl text-gold-400"></i>
+            </div>
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold-500/15 border border-gold-500/30 text-[10px] font-extrabold text-gold-600 dark:text-gold-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse"></span>
+                  غرفة القيادة والمتابعة الميدانية
+                </span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-black leading-tight tracking-tight">
+                أهلاً بك، <span id="welcomeUserName" class="gold-text-gradient-adaptive">مدير العمليات</span>
+              </h2>
+              <p class="text-xs text-[var(--text-secondary)]">منظومة الفريق الأمني للعمليات والتسويق المؤسسي</p>
+            </div>
+          </div>
+
+          <!-- Properly Separated Hijri & Gregorian Date Pills -->
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+            <div id="hijriDateDisplay" class="px-3.5 py-2 rounded-2xl surface-alt border-gold-500/25 flex items-center gap-2 shadow-sm">
+              <i class="ph-fill ph-moon-stars text-gold-500 text-sm"></i>
+              <span class="text-[var(--text-primary)]">--</span>
+            </div>
+            <div id="gregorianDateDisplay" class="px-3.5 py-2 rounded-2xl surface-alt border-gold-500/25 flex items-center gap-2 shadow-sm">
+              <i class="ph-fill ph-calendar-check text-gold-500 text-sm"></i>
+              <span class="text-[var(--text-primary)]">--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO CARD + ACCURATE GEOGRAPHIC LOW-POLY KSA MAP -->
+      <div class="navy-hero-gradient rounded-[32px] p-5 sm:p-8 text-white border border-gold-500/35 shadow-2xl relative overflow-hidden">
+        <div class="absolute -top-28 -right-24 w-80 h-80 rounded-full bg-gold-500/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-28 -left-24 w-80 h-80 rounded-full bg-sky-400/10 blur-3xl pointer-events-none"></div>
+
+        <!-- Circular Rotating Stamp Badge -->
+        <div class="hidden sm:flex absolute top-5 left-5 w-24 h-24 items-center justify-center z-20 pointer-events-none">
+          <svg class="w-24 h-24 rotating-stamp" viewBox="0 0 100 100">
+            <defs>
+              <path id="stampCirclePath" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
+            </defs>
+            <text fill="#F7E29C" font-size="8.0" font-weight="800" letter-spacing="1.6">
+              <textPath href="#stampCirclePath" startOffset="0%">
+                AL FAREEQ • SECURITY SERVICES •
+              </textPath>
+            </text>
+          </svg>
+          <div class="absolute w-11 h-11 rounded-full gold-gradient flex items-center justify-center text-navy-950 shadow-lg">
+            <i class="ph-fill ph-shield-check text-2xl"></i>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
+          <!-- Left Column -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-gold-400/30 text-gold-300 text-xs font-bold backdrop-blur-md">
+              <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
+              <span>رادار الانتشار الأمني بالمملكة</span>
+            </div>
+
+            <h3 class="text-2xl sm:text-4xl font-black leading-[1.24] tracking-tight">
+              نحوّل فرص <span class="gold-text-gradient">+<span id="heroTotalCount">0</span> منشأة</span> إلى عقود <span class="gold-text-gradient">حراسات مستدامة</span>
+            </h3>
+
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              منظومة <strong class="text-gold-300">الفريق الأمني</strong> السحابية لتنسيق فرق المبيعات واستهداف كبرى المنشآت عبر 19 مدينة سعودية لحظة بلحظة.
+            </p>
+
+            <div class="pt-1">
+              <p class="text-[11px] text-gold-300/90 font-bold mb-2">المدن الاستراتيجية الأعلى كثافة:</p>
+              <div id="heroCityChips" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <!-- Selected City Glass Preview Bar -->
+            <div id="cityPreviewBar" class="p-4 rounded-3xl bg-navy-950/75 backdrop-blur-xl border border-gold-500/40 flex items-center justify-between gap-3 shadow-xl">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-gold-400"></span>
+                  <span id="previewCityName" class="font-black text-base text-white">الرياض</span>
+                  <span id="previewCityBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-300 font-extrabold">0 منشأة</span>
+                </div>
+                <p id="previewCitySub" class="text-xs text-slate-300 mt-1">أولوية A: 0 • تم التواصل: 0</p>
+              </div>
+              <button onclick="navigateToSelectedCity()" class="px-4 py-2.5 rounded-full gold-gradient text-navy-950 font-black text-xs hover:opacity-95 transition flex items-center gap-1.5 shrink-0 shadow-lg">
+                <span>استكشف</span>
+                <i class="ph-bold ph-arrow-left"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Geographically Accurate Low-Poly KSA Map -->
+          <div class="lg:col-span-7">
+            <div class="bg-navy-950/60 backdrop-blur-md border border-gold-500/30 rounded-[28px] p-3.5 sm:p-5 relative shadow-inner">
+              <div class="flex items-center justify-between text-[11px] text-slate-300 mb-2 px-1">
+                <span class="flex items-center gap-1.5 font-bold text-gold-300">
+                  <i class="ph-fill ph-map-trifold text-base"></i>
+                  <span>خريطة المملكة العربية السعودية التفاعلية</span>
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[10px]">انقر على أي مدينة</span>
+              </div>
+
+              <svg id="ksaLowPolyMap" viewBox="0 0 680 540" class="w-full h-auto max-h-[380px] select-none drop-shadow-2xl">
+                <defs>
+                  <linearGradient id="ksaFacetDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#132C58" />
+                    <stop offset="100%" stop-color="#0B1A36" />
+                  </linearGradient>
+                  <linearGradient id="ksaFacetMid" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#1D3D75" />
+                    <stop offset="100%" stop-color="#0E2347" />
+                  </linearGradient>
+                  <linearGradient id="ksaFacetGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(212,175,55,0.34)" />
+                    <stop offset="100%" stop-color="#0E2347" />
+                  </linearGradient>
+                  <linearGradient id="ksaFacetDeep" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#09152B" />
+                    <stop offset="100%" stop-color="#163263" />
+                  </linearGradient>
+                  <filter id="mapOuterGlow" x="-15%" y="-15%" width="130%" height="130%">
+                    <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#D4AF37" flood-opacity="0.22" />
+                  </filter>
+                </defs>
+
+                <g stroke="rgba(212,175,55,0.06)" stroke-width="1">
+                  <line x1="0" y1="135" x2="680" y2="135" />
+                  <line x1="0" y1="270" x2="680" y2="270" />
+                  <line x1="0" y1="405" x2="680" y2="405" />
+                  <line x1="170" y1="0" x2="170" y2="540" />
+                  <line x1="340" y1="0" x2="340" y2="540" />
+                  <line x1="510" y1="0" x2="510" y2="540" />
+                </g>
+
+                <g filter="url(#mapOuterGlow)" stroke="#D4AF37" stroke-opacity="0.34" stroke-width="0.9" stroke-linejoin="round">
+                  <polygon points="68,128 135,105 148,162 82,168" fill="url(#ksaFacetMid)" />
+                  <polygon points="68,128 135,105 112,78" fill="url(#ksaFacetDark)" />
+                  <polygon points="82,168 148,162 106,218" fill="url(#ksaFacetDeep)" />
+                  <polygon points="112,78 185,42 215,98 135,105" fill="url(#ksaFacetDark)" />
+                  <polygon points="185,42 275,78 215,98" fill="url(#ksaFacetMid)" />
+                  <polygon points="215,98 275,78 365,118 285,152" fill="url(#ksaFacetDark)" />
+                  <polygon points="135,105 215,98 225,165 148,162" fill="url(#ksaFacetMid)" />
+                  <polygon points="215,98 285,152 225,165" fill="url(#ksaFacetDeep)" />
+                  <polygon points="148,162 225,165 210,235 106,218" fill="url(#ksaFacetDark)" />
+                  <polygon points="225,165 285,152 332,205 268,238" fill="url(#ksaFacetGold)" />
+                  <polygon points="225,165 268,238 210,235" fill="url(#ksaFacetMid)" />
+                  <polygon points="285,152 365,118 432,145 385,192" fill="url(#ksaFacetMid)" />
+                  <polygon points="285,152 385,192 332,205" fill="url(#ksaFacetDark)" />
+                  <polygon points="385,192 432,145 472,198 418,225" fill="url(#ksaFacetGold)" />
+                  <polygon points="106,218 210,235 192,292 144,286" fill="url(#ksaFacetMid)" />
+                  <polygon points="210,235 268,238 248,302 192,292" fill="url(#ksaFacetDark)" />
+                  <polygon points="268,238 332,205 375,265 322,308 248,302" fill="url(#ksaFacetGold)" />
+                  <polygon points="332,205 418,225 375,265" fill="url(#ksaFacetMid)" />
+                  <polygon points="248,302 322,308 355,368 272,362" fill="url(#ksaFacetDark)" />
+                  <polygon points="418,225 472,198 496,224 468,262" fill="url(#ksaFacetGold)" />
+                  <polygon points="418,225 468,262 375,265" fill="url(#ksaFacetDark)" />
+                  <polygon points="468,262 496,224 518,258 485,295" fill="url(#ksaFacetMid)" />
+                  <polygon points="375,265 468,262 485,295 412,338" fill="url(#ksaFacetDeep)" />
+                  <polygon points="144,286 192,292 218,348 174,344" fill="url(#ksaFacetGold)" />
+                  <polygon points="192,292 248,302 272,362 218,348" fill="url(#ksaFacetMid)" />
+                  <polygon points="174,344 218,348 238,415 206,412" fill="url(#ksaFacetDark)" />
+                  <polygon points="218,348 272,362 282,422 238,415" fill="url(#ksaFacetGold)" />
+                  <polygon points="206,412 238,415 262,468 238,486" fill="url(#ksaFacetMid)" />
+                  <polygon points="238,415 282,422 298,468 262,468" fill="url(#ksaFacetDark)" />
+                  <polygon points="272,362 355,368 362,448 298,468 282,422" fill="url(#ksaFacetMid)" />
+                  <polygon points="322,308 412,338 438,402 355,368" fill="url(#ksaFacetDeep)" />
+                  <polygon points="355,368 438,402 465,432 362,448" fill="url(#ksaFacetDark)" />
+                  <polygon points="412,338 485,295 595,295 522,368 438,402" fill="url(#ksaFacetMid)" />
+                  <polygon points="522,368 595,295 568,388 465,432 438,402" fill="url(#ksaFacetDeep)" />
+                </g>
+
+                <polygon
+                  points="68,128 112,78 185,42 275,78 365,118 432,145 472,198 496,224 518,258 595,295 568,388 465,432 362,448 298,468 262,468 238,486 206,412 174,344 144,286 106,218 82,168"
+                  fill="none"
+                  stroke="#F7E29C"
+                  stroke-width="2"
+                  stroke-opacity="0.85"
+                  stroke-linejoin="round"
+                />
+
+                <g id="ksaPinsLayer"></g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2x2 BENTO KPI STATS GRID -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        <div onclick="filterByQuick('all')" class="bento-card bento-stat-1 p-5 cursor-pointer flex flex-col justify-between min-h-[144px] group">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-2xl bg-gold-500/20 text-gold-600 dark:text-gold-300 flex items-center justify-center">
+              <i class="ph-fill ph-buildings text-xl"></i>
+            </div>
+            <span class="w-7 h-7 rounded-full surface-alt flex items-center justify-center text-xs group-hover:translate-x-[-3px] transition">
+              <i class="ph-bold ph-arrow-up-left"></i>
+            </span>
+          </div>
+          <div class="mt-4">
+            <p class="text-3xl sm:text-4xl font-black tracking-tight">+<span id="statTotal">0</span></p>
+            <p class="text-xs sm:text-sm font-bold text-[var(--text-secondary)] mt-1">إجمالي المنشآت</p>
+          </div>
+        </div>
+
+        <div onclick="filterByQuick('contacted')" class="bento-card bento-stat-2 p-5 cursor-pointer flex flex-col justify-between min-h-[144px] group">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-2xl bg-sky-500/20 text-sky-600 dark:text-sky-300 flex items-center justify-center">
+              <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-sky-500/15 text-sky-600 dark:text-sky-300">نشط</span>
+          </div>
+          <div class="mt-4">
+            <p id="statContacted" class="text-3xl sm:text-4xl font-black tracking-tight">0</p>
+            <p class="text-xs sm:text-sm font-bold text-[var(--text-secondary)] mt-1">تم التواصل</p>
+          </div>
+        </div>
+
+        <div onclick="filterByQuick('quoted')" class="bento-card bento-stat-3 p-5 cursor-pointer flex flex-col justify-between min-h-[144px] group">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-600 dark:text-amber-300 flex items-center justify-center">
+              <i class="ph-fill ph-file-text text-xl"></i>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-500/15 text-amber-600 dark:text-amber-300">عروض</span>
+          </div>
+          <div class="mt-4">
+            <p id="statQuoted" class="text-3xl sm:text-4xl font-black tracking-tight text-amber-600 dark:text-amber-300">0</p>
+            <p class="text-xs sm:text-sm font-bold text-[var(--text-secondary)] mt-1">مهتم / عرض سعر</p>
+          </div>
+        </div>
+
+        <div onclick="filterByQuick('contracted')" class="bento-card bento-stat-4 p-5 cursor-pointer flex items-center justify-between gap-2 min-h-[144px]">
+          <div class="space-y-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-600 dark:text-emerald-300">معتمد</span>
+            <p id="statContracted" class="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400">0</p>
+            <h4 class="font-extrabold text-xs sm:text-sm">عقود معتمدة</h4>
+            <p id="progressDetailText" class="text-[10px] text-[var(--text-secondary)]">تغطية: 0%</p>
+          </div>
+          <div class="relative w-16 h-16 sm:w-20 sm:h-20 shrink-0 flex items-center justify-center">
+            <svg class="w-full h-full" viewBox="0 0 80 80">
+              <circle cx="40" cy="40" r="32" fill="none" stroke="currentColor" stroke-width="7" class="text-slate-300/60 dark:text-navy-700" />
+              <circle id="progressRingCircle" cx="40" cy="40" r="32" fill="none" stroke="#D4AF37" stroke-width="7" stroke-linecap="round"
+                      stroke-dasharray="201.06" stroke-dashoffset="201.06" class="progress-ring-circle" />
+            </svg>
+            <span id="progressPercentText" class="absolute text-xs sm:text-sm font-black">0%</span>
+          </div>
+        </div>
+      </div>
+
+
+
+      <!-- ==================== EXECUTIVE ANALYTICS ==================== -->
+      <section id="executiveAnalytics" class="bento-card analytics-shell p-5 sm:p-6 space-y-5" aria-labelledby="analyticsTitle">
+        <div class="relative z-10 flex flex-col xl:flex-row xl:items-end justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-600 dark:text-gold-300 text-[10px] font-black">
+              <i class="ph-fill ph-chart-line-up"></i><span>لوحة القرار التنفيذي</span>
+            </div>
+            <h3 id="analyticsTitle" class="mt-2 text-xl sm:text-2xl font-black tracking-tight">قراءة فورية لمسار المبيعات والانتشار</h3>
+            <p class="mt-1 text-xs text-[var(--text-secondary)]">تحليل حيّ مبني على قاعدة المنشآت الحالية، يتحدّث مع كل مزامنة أو تعديل.</p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full xl:w-auto">
+            <label class="text-[10px] font-bold text-[var(--text-secondary)]">المدينة
+              <select id="analyticsCityFilter" class="analytics-filter mt-1 w-full xl:w-32 px-3 py-2 rounded-2xl surface-alt text-xs focus:outline-none focus:border-gold-500" aria-label="تصفية التحليلات حسب المدينة"><option value="all">كل المدن</option></select>
+            </label>
+            <label class="text-[10px] font-bold text-[var(--text-secondary)]">القطاع
+              <select id="analyticsSectorFilter" class="analytics-filter mt-1 w-full xl:w-36 px-3 py-2 rounded-2xl surface-alt text-xs focus:outline-none focus:border-gold-500" aria-label="تصفية التحليلات حسب القطاع"><option value="all">كل القطاعات</option></select>
+            </label>
+            <label class="text-[10px] font-bold text-[var(--text-secondary)]">الحالة
+              <select id="analyticsStatusFilter" class="analytics-filter mt-1 w-full xl:w-32 px-3 py-2 rounded-2xl surface-alt text-xs focus:outline-none focus:border-gold-500" aria-label="تصفية التحليلات حسب الحالة"><option value="all">كل الحالات</option></select>
+            </label>
+            <button type="button" onclick="resetAnalyticsFilters()" class="mt-4 min-h-[44px] rounded-2xl gold-gradient text-navy-950 text-xs font-black flex items-center justify-center gap-1.5" aria-label="إعادة ضبط فلاتر التحليلات"><i class="ph-bold ph-arrows-clockwise"></i><span>إعادة ضبط</span></button>
+          </div>
+        </div>
+
+        <div class="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="analytics-kpi bento-stat-1 rounded-3xl p-4 border border-gold-500/15"><div class="flex items-center justify-between"><span class="text-[11px] font-bold text-[var(--text-secondary)]">حجم الفرص</span><i class="ph-fill ph-target text-gold-500 text-lg"></i></div><strong id="analyticsTotal" class="analytics-kpi-value block mt-3 text-3xl font-black">0</strong><span class="text-[10px] text-[var(--text-muted)]">منشأة ضمن النطاق</span></div>
+          <div class="analytics-kpi bento-stat-2 rounded-3xl p-4 border border-sky-500/15"><div class="flex items-center justify-between"><span class="text-[11px] font-bold text-[var(--text-secondary)]">معدل التفاعل</span><i class="ph-fill ph-handshake text-sky-500 text-lg"></i></div><strong id="analyticsEngagement" class="analytics-kpi-value block mt-3 text-3xl font-black">0%</strong><span id="analyticsEngagementSub" class="text-[10px] text-[var(--text-muted)]">0 فرصة نشطة</span></div>
+          <div class="analytics-kpi bento-stat-3 rounded-3xl p-4 border border-emerald-500/15"><div class="flex items-center justify-between"><span class="text-[11px] font-bold text-[var(--text-secondary)]">تحويل إلى عقد</span><i class="ph-fill ph-seal-check text-emerald-500 text-lg"></i></div><strong id="analyticsConversion" class="analytics-kpi-value block mt-3 text-3xl font-black">0%</strong><span id="analyticsConversionSub" class="text-[10px] text-[var(--text-muted)]">0 عقد معتمد</span></div>
+          <div class="analytics-kpi bento-stat-4 rounded-3xl p-4 border border-purple-500/15"><div class="flex items-center justify-between"><span class="text-[11px] font-bold text-[var(--text-secondary)]">أولوية قصوى</span><i class="ph-fill ph-fire text-amber-500 text-lg"></i></div><strong id="analyticsPriorityA" class="analytics-kpi-value block mt-3 text-3xl font-black">0</strong><span class="text-[10px] text-[var(--text-muted)]">فرص تحتاج متابعة</span></div>
+        </div>
+
+        <div class="relative z-10 grid grid-cols-1 xl:grid-cols-7 gap-4">
+          <div class="xl:col-span-4 surface-alt rounded-3xl p-4 sm:p-5"><div class="flex items-center justify-between gap-2 mb-3"><div><h4 class="font-black text-sm">قمع المبيعات</h4><p class="text-[10px] text-[var(--text-muted)]">من الفرصة الجديدة إلى العقد المعتمد</p></div><span class="chart-legend-dot bg-gold-500"></span></div><div class="analytics-chart-wrap"><canvas id="pipelineChart" aria-label="رسم قمع المبيعات حسب حالة المنشأة"></canvas></div></div>
+          <div class="xl:col-span-3 surface-alt rounded-3xl p-4 sm:p-5"><div class="flex items-center justify-between gap-2 mb-3"><div><h4 class="font-black text-sm">توزيع القطاعات</h4><p class="text-[10px] text-[var(--text-muted)]">أين تتركز الفرص؟</p></div><i class="ph-fill ph-chart-donut text-gold-500"></i></div><div class="analytics-chart-wrap"><canvas id="sectorChart" aria-label="رسم دائري لتوزيع المنشآت حسب القطاع"></canvas></div></div>
+        </div>
+
+        <div class="relative z-10 grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="surface-alt rounded-3xl p-4 sm:p-5"><div class="flex items-center justify-between gap-2 mb-3"><div><h4 class="font-black text-sm">كثافة الفرص حسب المدينة</h4><p class="text-[10px] text-[var(--text-muted)]">أعلى المدن ضمن الفلاتر الحالية</p></div><i class="ph-fill ph-map-pin-line text-gold-500"></i></div><div class="analytics-chart-wrap tall"><canvas id="cityChart" aria-label="رسم أعمدة لكثافة المنشآت حسب المدينة"></canvas></div></div>
+          <div class="surface-alt rounded-3xl p-4 sm:p-5"><div class="flex items-center justify-between gap-2 mb-3"><div><h4 class="font-black text-sm">قراءة الأولويات</h4><p class="text-[10px] text-[var(--text-muted)]">توزيع A / B / C لاتخاذ قرار المتابعة</p></div><i class="ph-fill ph-faders text-gold-500"></i></div><div class="analytics-chart-wrap tall"><canvas id="priorityChart" aria-label="رسم أعمدة لتوزيع الأولويات"></canvas></div></div>
+        </div>
+
+        <div class="relative z-10 surface-alt rounded-3xl p-4 sm:p-5 overflow-hidden"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3"><div><h4 class="font-black text-sm">قائمة القرار السريع</h4><p class="text-[10px] text-[var(--text-muted)]">أعلى الفرص أولويةً داخل النطاق المحدد</p></div><button type="button" onclick="switchTab('facilities')" class="px-3 py-1.5 rounded-full gold-gradient text-navy-950 text-[10px] font-black">فتح دليل المنشآت</button></div><div class="overflow-x-auto"><table class="analytics-table" aria-label="قائمة القرار السريع"><thead><tr><th scope="col" onclick="sortAnalyticsTable('name')">المنشأة ↕</th><th scope="col" onclick="sortAnalyticsTable('city')">المدينة ↕</th><th scope="col" onclick="sortAnalyticsTable('sector')">القطاع ↕</th><th scope="col" onclick="sortAnalyticsTable('priority')">الأولوية ↕</th><th scope="col" onclick="sortAnalyticsTable('status')">الحالة ↕</th></tr></thead><tbody id="analyticsTableBody"></tbody></table></div></div>
+      </section>
+
+
+      <!-- Interactive Sectors Bento Grid -->
+      <div class="bento-card p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-black text-base sm:text-lg flex items-center gap-2">
+              <i class="ph-fill ph-squares-four text-gold-500 text-xl"></i>
+              <span>القطاعات الحيوية المستهدفة</span>
+            </h3>
+            <p class="text-xs text-[var(--text-secondary)]">انقر على أي قطاع لاستعراض قائمة المنشآت التابعة له</p>
+          </div>
+          <button onclick="switchTab('facilities')" class="px-3.5 py-1.5 rounded-full surface-alt hover:border-gold-500 text-xs font-extrabold text-gold-600 dark:text-gold-300 transition">
+            عرض الكل
+          </button>
+        </div>
+        <div id="sectorsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5"></div>
+      </div>
+
+      <!-- Quick Priority A Follow-Up + Shared Cloud Team Notepad -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bento-card p-5 sm:p-6 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-black text-base sm:text-lg flex items-center gap-2">
+              <i class="ph-fill ph-fire text-amber-500 text-xl"></i>
+              <span>صفقات الأولوية القصوى (A)</span>
+            </h3>
+            <button onclick="filterByQuick('priorityA')" class="px-3 py-1 rounded-full surface-alt text-xs font-extrabold text-gold-600 dark:text-gold-300 hover:border-gold-500">المزيد</button>
+          </div>
+          <div id="quickPriorityList" class="space-y-2.5"></div>
+        </div>
+
+        <div class="lg:col-span-5 bento-card p-5 sm:p-6 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-black text-base flex items-center gap-2">
+                <i class="ph-fill ph-notepad text-gold-500 text-xl"></i>
+                <span>المفكرة السحابية المشتركة</span>
+              </h3>
+              <span id="quickNoteSavedStatus" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">متزامنة</span>
+            </div>
+            <p class="text-xs text-[var(--text-secondary)]">ملاحظات وتوجيهات مشتركة تظهر لجميع أعضاء الفريق عند المزامنة:</p>
+            <textarea id="quickNoteInput" rows="5" placeholder="اكتب توجيهات الفريق أو ملاحظات الاجتماعات هنا..."
+                      class="w-full rounded-2xl surface-alt p-3.5 text-sm focus:outline-none focus:border-gold-500 transition resize-none"></textarea>
+          </div>
+          <div class="flex justify-end">
+            <button onclick="saveQuickNote(true)" class="px-4 py-2 rounded-full bg-navy-900 text-gold-300 border border-gold-500/40 text-xs font-extrabold hover:bg-navy-800 transition flex items-center gap-1.5 shadow">
+              <i class="ph-bold ph-cloud-arrow-up"></i>
+              <span>حفظ ومزامنة المفكرة</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 2: FACILITIES CRM DIRECTORY ==================== -->
+    <section id="view-facilities" class="hidden space-y-4">
+
+      <div class="bento-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <i class="ph ph-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-lg"></i>
+            <input id="facilitySearchInput" type="text" oninput="handleSearchInput()"
+                   placeholder="ابحث باسم المنشأة، المدينة، القطاع، اسم المسؤول، أو الجوال..."
+                   class="w-full pr-11 pl-10 py-3 rounded-full surface-alt text-sm focus:outline-none focus:border-gold-500 transition" />
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-red-500">
+              <i class="ph-bold ph-x"></i>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="openFilterSheet()" class="flex-1 sm:flex-initial px-4 py-3 rounded-full surface-alt hover:border-gold-500 font-extrabold text-xs flex items-center justify-center gap-2 transition">
+              <i class="ph-bold ph-faders text-gold-500 text-base"></i>
+              <span>تصفية وترتيب</span>
+              <span id="activeFilterCount" class="hidden px-2 py-0.5 rounded-full gold-gradient text-navy-950 text-[10px] font-black">0</span>
+            </button>
+            <button id="addFacilityHeroBtn" onclick="openAddFacilityModal()" class="px-5 py-3 rounded-full gold-gradient text-navy-950 font-black text-xs flex items-center gap-1.5 shadow-sm hover:opacity-95 transition">
+              <i class="ph-bold ph-plus"></i>
+              <span>إضافة</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="activeFilterChips" class="flex flex-wrap items-center gap-1.5 empty:hidden"></div>
+
+        <div class="flex items-center justify-between text-xs text-[var(--text-secondary)] pt-2 border-t border-[var(--border-color)]">
+          <span>النتائج المطابقة: <strong id="filteredTotalCount" class="text-[var(--text-primary)]">0</strong> منشأة</span>
+          <span id="paginationInfo">صفحة 1 من 1</span>
+        </div>
+      </div>
+
+      <div id="facilitiesListGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      <div id="paginationControls" class="flex items-center justify-center gap-2 pt-2"></div>
+
+    </section>
+
+    <!-- ==================== TAB 3: TASKS MANAGEMENT ==================== -->
+    <section id="view-tasks" class="hidden space-y-5">
+
+      <div class="bento-card p-5 sm:p-6 space-y-4">
+        <h3 class="font-black text-base sm:text-lg flex items-center gap-2">
+          <i class="ph-fill ph-check-square-offset text-gold-500 text-xl"></i>
+          <span>إضافة مهمة متابعة مشتركة</span>
+        </h3>
+
+        <form onsubmit="handleAddTask(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+          <div class="lg:col-span-4">
+            <label class="block text-[11px] font-bold text-[var(--text-secondary)] mb-1">عنوان المهمة *</label>
+            <input id="taskTitleInput" type="text" required placeholder="مثال: إرسال عرض سعر الحراسات الأمنية"
+                   class="w-full px-4 py-2.5 rounded-2xl surface-alt text-sm focus:outline-none focus:border-gold-500" />
+          </div>
+
+          <div class="lg:col-span-3">
+            <label class="block text-[11px] font-bold text-[var(--text-secondary)] mb-1">المنشأة المرتبطة</label>
+            <select id="taskFacilitySelect" class="w-full px-3.5 py-2.5 rounded-2xl surface-alt text-sm focus:outline-none focus:border-gold-500">
+              <option value="">-- مهمة عامة --</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-2">
+            <label class="block text-[11px] font-bold text-[var(--text-secondary)] mb-1">الموعد / الوقت</label>
+            <input id="taskDueInput" type="text" placeholder="اليوم 4:00 م"
+                   class="w-full px-3.5 py-2.5 rounded-2xl surface-alt text-sm focus:outline-none focus:border-gold-500" />
+          </div>
+
+          <div class="lg:col-span-2">
+            <label class="block text-[11px] font-bold text-[var(--text-secondary)] mb-1">الأولوية</label>
+            <select id="taskPrioritySelect" class="w-full px-3.5 py-2.5 rounded-2xl surface-alt text-sm focus:outline-none focus:border-gold-500">
+              <option value="urgent">عاجلة 🔥</option>
+              <option value="medium" selected>متوسطة ⚡</option>
+              <option value="normal">عادية 📌</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-1 flex items-end">
+            <button type="submit" class="w-full py-2.5 px-3 rounded-2xl gold-gradient text-navy-950 font-black text-sm hover:opacity-95 transition flex items-center justify-center shadow">
+              <i class="ph-bold ph-plus text-lg"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="tabTasksPending" onclick="switchTaskSubTab('pending')" class="px-4 py-2 rounded-full font-extrabold text-xs bg-navy-900 text-gold-300 border border-gold-500/40 transition">
+          المهام الجارية (<span id="pendingTasksCountLabel">0</span>)
+        </button>
+        <button id="tabTasksCompleted" onclick="switchTaskSubTab('completed')" class="px-4 py-2 rounded-full font-extrabold text-xs surface-alt text-[var(--text-secondary)] transition">
+          المكتملة (<span id="completedTasksCountLabel">0</span>)
+        </button>
+      </div>
+
+      <div id="tasksListContainer" class="space-y-2.5"></div>
+
+    </section>
+
+    <!-- ==================== TAB 4: ACTIVITY LOG & NOTIFICATIONS ==================== -->
+    <section id="view-activity" class="hidden space-y-4">
+      <div class="bento-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-black text-base sm:text-lg flex items-center gap-2">
+              <i class="ph-fill ph-clock-counter-clockwise text-gold-500 text-xl"></i>
+              <span>سجل العمليات والمتابعات المشترك</span>
+            </h3>
+            <p class="text-xs text-[var(--text-secondary)]">تتبع زمني لجميع اتصالات الفريق الأمني وتحديثات المنشآت والمهام</p>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setActivityFilter('all')" data-act-filter="all" class="act-filter-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-navy-900 text-gold-300">الكل</button>
+            <button onclick="setActivityFilter('whatsapp')" data-act-filter="whatsapp" class="act-filter-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold surface-alt">واتساب</button>
+            <button onclick="setActivityFilter('status')" data-act-filter="status" class="act-filter-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold surface-alt">الحالات</button>
+            <button onclick="setActivityFilter('task')" data-act-filter="task" class="act-filter-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold surface-alt">المهام</button>
+            <button onclick="setActivityFilter('note')" data-act-filter="note" class="act-filter-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold surface-alt">الملاحظات</button>
+          </div>
+        </div>
+
+        <div id="activityTimeline" class="space-y-3 pt-2"></div>
+      </div>
+    </section>
+
+
+    <!-- ==================== TAB 6: ADMINISTRATION ==================== -->
+    <section id="view-admin" class="hidden space-y-5" aria-labelledby="adminTitle">
+      <div class="bento-card p-5 sm:p-6 border-gold-500/45">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div><span class="inline-flex px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-600 dark:text-gold-300 text-[10px] font-black">منطقة المدير</span><h2 id="adminTitle" class="mt-2 text-2xl font-black">إدارة الشركات والفريق</h2><p class="text-xs text-[var(--text-secondary)] mt-1">هذه الواجهة تُظهر الوظائف الإدارية للمستخدمين ذوي دور admin فقط؛ الصلاحيات الحقيقية يفرضها الخادم.</p></div>
+          <div class="flex flex-wrap gap-2"><button onclick="openAdminCompanyModal()" class="px-4 py-2.5 rounded-full gold-gradient text-navy-950 font-black text-xs"><i class="ph-bold ph-plus"></i> إضافة شركة</button><button onclick="refreshAdminData()" class="px-4 py-2.5 rounded-full surface-alt font-black text-xs"><i class="ph-bold ph-arrows-clockwise"></i> تحديث</button></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+        <div class="bento-card p-5 sm:p-6 space-y-4"><div class="flex items-center justify-between"><div><h3 class="font-black text-lg">إدارة الشركات</h3><p class="text-xs text-[var(--text-secondary)]">إضافة فردية، تعديل، حذف، واستيراد دوري.</p></div><span id="adminCompaniesCount" class="px-2.5 py-1 rounded-full bg-gold-500/15 text-gold-600 dark:text-gold-300 text-xs font-black">0</span></div>
+          <div class="surface-alt rounded-2xl p-4 space-y-3"><div class="flex flex-wrap gap-2"><label class="flex-1 min-w-[180px] px-3 py-2 rounded-2xl surface-alt text-xs font-bold">ملف CSV أو Excel<input id="adminImportFile" type="file" accept=".csv,.xlsx,.xls" class="block w-full mt-2 text-xs" onchange="previewAdminImport(event)" /></label><label class="min-w-[155px] px-3 py-2 rounded-2xl surface-alt text-xs font-bold">التعامل مع التكرار<select id="adminDuplicateMode" class="w-full mt-2 p-2 rounded-xl surface-alt text-xs"><option value="replace">استبدال البيانات</option><option value="upsert" selected>إضافة وتحديث</option></select></label></div><p id="adminImportSummary" class="text-[11px] text-[var(--text-muted)]">لم يتم اختيار ملف بعد.</p><button onclick="commitAdminImport()" class="w-full py-2.5 rounded-2xl bg-emerald-600 text-white font-black text-xs"><i class="ph-bold ph-upload-simple"></i> رفع وتحديث قاعدة الشركات</button></div>
+          <button onclick="clearAllFacilities()" class="w-full py-3 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-300 font-black text-xs text-right"><i class="ph-bold ph-trash"></i> حذف جميع المنشآت الحالية</button>
+          <div id="adminCompaniesList" class="space-y-2 max-h-[430px] overflow-y-auto"></div>
+        </div>
+
+        <div class="bento-card p-5 sm:p-6 space-y-4"><div class="flex items-center justify-between"><div><h3 class="font-black text-lg">الموظفون</h3><p class="text-xs text-[var(--text-secondary)]">إنشاء حساب، إعادة تعيين الرمز، وإيقاف الحساب.</p></div><button onclick="openAdminUserModal()" class="px-3 py-2 rounded-full gold-gradient text-navy-950 font-black text-xs"><i class="ph-bold ph-plus"></i> موظف</button></div><div id="adminUsersList" class="space-y-2"></div><div class="pt-3 border-t border-[var(--border-color)]"><div class="flex items-center justify-between gap-2 mb-2"><div><h3 class="font-black text-lg">متابعة الفريق</h3><p class="text-xs text-[var(--text-secondary)]">التواصلات، المهام المكتملة، وآخر نشاط.</p></div><input id="adminActivityDate" type="date" onchange="renderAdminTeamStats()" class="px-3 py-2 rounded-xl surface-alt text-xs" /></div><div id="adminTeamStats" class="space-y-2"></div></div></div>
+      </div>
+
+      <div class="bento-card p-5 sm:p-6"><h3 class="font-black text-lg">حالة التحديث الحي</h3><div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3"><div class="surface-alt rounded-2xl p-4"><span class="text-xs text-[var(--text-secondary)]">مصدر البيانات</span><strong class="block mt-1 text-sm">قاعدة البيانات عبر API</strong></div><div class="surface-alt rounded-2xl p-4"><span class="text-xs text-[var(--text-secondary)]">قناة التحديث</span><strong id="realtimeModeLabel" class="block mt-1 text-sm">SSE / WebSocket ثم polling</strong></div><div class="surface-alt rounded-2xl p-4"><span class="text-xs text-[var(--text-secondary)]">آخر تحديث</span><strong id="adminLastRefresh" class="block mt-1 text-sm">--</strong></div></div></div>
+    </section>
+
+
+    <!-- ==================== TAB 5: CLOUD SYNC, SECURITY & SETTINGS ==================== -->
+    <section id="view-settings" class="hidden space-y-5">
+
+      <!-- 1. Operator Identity & Smart WhatsApp Template -->
+      <div class="bento-card p-5 sm:p-6 space-y-4">
+        <h3 class="font-black text-base sm:text-lg flex items-center gap-2">
+          <i class="ph-fill ph-identification-card text-gold-500 text-xl"></i>
+          <span>هوية الموظف الحالي وقالب الواتساب</span>
+        </h3>
+        <p class="text-xs text-[var(--text-secondary)]">يُسجّل اسمك تلقائياً بجانب كل ملاحظة أو تحديث تجريه ليعرف بقية أعضاء الفريق من قام بالإجراء.</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold mb-1.5">اسم الموظف / المستخدم الحالي *</label>
+            <input id="settingUserName" type="text" placeholder="مثال: الرديني - مدير العمليات" class="w-full px-4 py-2.5 rounded-2xl surface-alt text-sm focus:outline-none focus:border-gold-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1.5">اسم المنصة / الشركة</label>
+            <input id="settingCompanyName" type="text" class="w-full px-4 py-2.5 rounded-2xl surface-alt text-sm focus:outline-none focus:border-gold-500" />
+          </div>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <label class="text-xs font-bold">قالب رسالة التسويق الأمني الذكي (WhatsApp)</label>
+            <span class="text-[11px] text-[var(--text-secondary)]">المتغيرات: <code>{manager}</code> , <code>{company}</code> , <code>{city}</code> , <code>{sender}</code></span>
+          </div>
+          <textarea id="settingWhatsappTemplate" rows="5" class="w-full p-4 rounded-2xl surface-alt text-sm focus:outline-none focus:border-gold-500 leading-relaxed"></textarea>
+        </div>
+
+        <div class="flex justify-end">
+          <button onclick="saveProfileSettings()" class="px-6 py-2.5 rounded-full gold-gradient text-navy-950 font-black text-xs shadow hover:opacity-95 transition flex items-center gap-2">
+            <i class="ph-bold ph-floppy-disk text-base"></i>
+            <span>حفظ الهوية والقالب</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Authentication and security policies are managed by the authenticated API. -->
+
+      <!-- 4. CSV Export & Local Reset -->
+      <div class="bento-card p-5 sm:p-6 space-y-4">
+        <h3 class="font-black text-base sm:text-lg flex items-center gap-2">
+          <i class="ph-fill ph-database text-gold-500 text-xl"></i>
+          <span>التصدير إلى Excel وإدارة النسخة الاحتياطية</span>
+        </h3>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="exportFacilitiesToCSV()" class="px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs flex items-center gap-2 shadow-sm transition">
+            <i class="ph-bold ph-file-csv text-lg"></i>
+            <span>تصدير قاعدة البيانات (Excel CSV)</span>
+          </button>
+
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ==================== FLOATING PILL BOTTOM NAVIGATION BAR ==================== -->
+  <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-[94%] max-w-lg">
+    <div class="navy-hero-gradient border border-gold-500/45 rounded-full px-2 py-2 shadow-2xl flex items-center justify-around backdrop-blur-xl">
+      <button onclick="switchTab('home')" data-nav="home" class="nav-btn flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-full text-navy-950 gold-gradient font-black transition shadow">
+        <i class="ph-fill ph-house text-lg"></i>
+        <span class="text-[10px]">الرئيسية</span>
+      </button>
+
+      <button onclick="switchTab('facilities')" data-nav="facilities" class="nav-btn flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-full text-slate-300 hover:text-white transition">
+        <i class="ph-bold ph-buildings text-lg"></i>
+        <span class="text-[10px] font-bold">المنشآت</span>
+      </button>
+
+      <button onclick="switchTab('tasks')" data-nav="tasks" class="nav-btn relative flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-full text-slate-300 hover:text-white transition">
+        <i class="ph-bold ph-check-square-offset text-lg"></i>
+        <span class="text-[10px] font-bold">المهام</span>
+        <span id="navTasksBadge" class="hidden absolute top-0 right-1.5 min-w-[16px] h-[16px] px-1 rounded-full gold-gradient text-navy-950 text-[10px] font-black flex items-center justify-center">0</span>
+      </button>
+
+      <button onclick="switchTab('activity')" data-nav="activity" class="nav-btn flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-full text-slate-300 hover:text-white transition">
+        <i class="ph-bold ph-clock-counter-clockwise text-lg"></i>
+        <span class="text-[10px] font-bold">السجل</span>
+      </button>
+
+      <button onclick="switchTab('settings')" data-nav="settings" class="nav-btn flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-full text-slate-300 hover:text-white transition">
+        <i class="ph-bold ph-gear-six text-lg"></i>
+        <span class="text-[10px] font-bold">الإعدادات</span>
+      </button>
+
+      <button id="adminNavButton" onclick="switchTab('admin')" data-nav="admin" class="nav-btn hidden flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-full text-slate-300 hover:text-white transition">
+        <i class="ph-bold ph-shield-star text-lg"></i>
+        <span class="text-[10px] font-bold">الإدارة</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== SHEET 1: FACILITY DETAIL & SMART WHATSAPP ==================== -->
+  <div id="facilityDetailBackdrop" onclick="closeSheetOnBackdrop(event, 'facilityDetailBackdrop')" class="sheet-backdrop fixed inset-0 z-40 flex items-end md:items-center justify-center p-0 md:p-4">
+    <div class="sheet-panel w-full max-w-2xl max-h-[92vh] overflow-y-auto bg-[var(--bg-surface-solid)] border border-gold-500/35 rounded-t-[32px] md:rounded-[32px] shadow-2xl p-5 sm:p-6 pb-10 space-y-5">
+      <div class="w-12 h-1.5 rounded-full bg-slate-300 dark:bg-navy-600 mx-auto md:hidden"></div>
+
+      <!-- Header -->
+      <div class="flex items-start justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="detailPriorityBadge" class="px-3 py-0.5 rounded-full text-xs font-black bg-amber-500/15 text-amber-600">أولوية A</span>
+            <span id="detailCitySector" class="text-xs text-[var(--text-secondary)]">الرياض • المستشفيات</span>
+          </div>
+          <h3 id="detailFacilityName" class="text-xl font-black leading-snug">اسم المنشأة</h3>
+          <p id="detailLastUpdatedBy" class="text-[11px] text-[var(--text-muted)]">آخر تحديث: --</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="openEditCurrentFacility()" class="w-9 h-9 rounded-full surface-alt hover:border-gold-500 flex items-center justify-center text-[var(--text-secondary)]" title="تعديل بيانات المنشأة">
+            <i class="ph-bold ph-pencil-simple text-base"></i>
+          </button>
+          <button onclick="deleteCurrentFacility()" class="w-9 h-9 rounded-full surface-alt hover:border-red-500 flex items-center justify-center text-red-500" title="حذف المنشأة">
+            <i class="ph-bold ph-trash text-base"></i>
+          </button>
+          <button onclick="closeModal('facilityDetailBackdrop')" class="w-9 h-9 rounded-full surface-alt flex items-center justify-center text-[var(--text-secondary)]">
+            <i class="ph-bold ph-x text-base"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Direct Action Buttons -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <a id="detailCallBtn" href="#" onclick="logFacilityAction('call')" class="p-3.5 rounded-2xl bg-navy-900 text-white hover:bg-navy-800 flex flex-col items-center justify-center gap-1 text-xs font-extrabold transition">
+          <i class="ph-fill ph-phone-call text-xl text-gold-400"></i>
+          <span>اتصال مباشر</span>
+        </a>
+
+        <button onclick="toggleSmartWhatsappBox()" class="p-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white flex flex-col items-center justify-center gap-1 text-xs font-extrabold transition shadow-sm">
+          <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+          <span>واتساب ذكي</span>
+        </button>
+
+        <a id="detailEmailBtn" href="#" onclick="logFacilityAction('email')" class="p-3.5 rounded-2xl surface-alt hover:border-gold-500 flex flex-col items-center justify-center gap-1 text-xs font-extrabold transition">
+          <i class="ph-fill ph-envelope-simple text-xl text-gold-500"></i>
+          <span>بريد إلكتروني</span>
+        </a>
+
+        <button onclick="createTaskForCurrentFacility()" class="p-3.5 rounded-2xl surface-alt hover:border-gold-500 flex flex-col items-center justify-center gap-1 text-xs font-extrabold transition">
+          <i class="ph-fill ph-calendar-plus text-xl text-sky-500"></i>
+          <span>مهمة متابعة</span>
+        </button>
+      </div>
+
+      <!-- Smart WhatsApp Composer -->
+      <div id="smartWhatsappComposer" class="p-4 rounded-3xl bg-emerald-500/10 border border-emerald-500/30 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-black text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
+            <i class="ph-fill ph-magic-wand"></i>
+            <span>رسالة التسويق الأمني المخصصة — الفريق الأمني</span>
+          </span>
+          <button onclick="resetDetailWhatsappText()" class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 underline">إعادة ضبط القالب</button>
+        </div>
+        <textarea id="detailWhatsappMessage" rows="4" class="w-full p-3.5 rounded-2xl bg-[var(--bg-surface-solid)] border border-emerald-500/30 text-xs sm:text-sm leading-relaxed focus:outline-none"></textarea>
+        <div class="flex flex-wrap items-center justify-end gap-2">
+          <button onclick="copyWhatsappMessage()" class="px-4 py-2 rounded-full surface-alt text-xs font-extrabold flex items-center gap-1.5">
+            <i class="ph-bold ph-copy"></i>
+            <span>نسخ النص</span>
+          </button>
+          <button onclick="sendSmartWhatsapp()" class="px-5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center gap-1.5 shadow">
+            <i class="ph-fill ph-paper-plane-tilt"></i>
+            <span>إرسال عبر واتساب وتسجيل التواصل</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Follow-up Status Selector -->
+      <div class="space-y-2">
+        <label class="block text-xs font-black">حالة المتابعة والصفقة (تُزامن فوراً مع الفريق):</label>
+        <div id="detailStatusButtons" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+      </div>
+
+      <!-- Contact & Facility Information Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-3xl surface-alt text-xs">
+        <div>
+          <span class="text-[var(--text-muted)] block">اسم المسؤول</span>
+          <strong id="detailContactName" class="text-sm font-bold">--</strong>
+        </div>
+        <div>
+          <span class="text-[var(--text-muted)] block">المنصب الإداري</span>
+          <strong id="detailContactRole" class="text-sm font-bold">--</strong>
+        </div>
+        <div>
+          <span class="text-[var(--text-muted)] block">رقم الجوال (واتساب)</span>
+          <strong id="detailMobile" dir="ltr" class="text-sm font-bold text-right">--</strong>
+        </div>
+        <div>
+          <span class="text-[var(--text-muted)] block">الهاتف الثابت</span>
+          <strong id="detailPhone" dir="ltr" class="text-sm font-bold text-right">--</strong>
+        </div>
+        <div>
+          <span class="text-[var(--text-muted)] block">البريد الإلكتروني</span>
+          <strong id="detailEmail" class="text-sm font-bold break-all">--</strong>
+        </div>
+        <div>
+          <span class="text-[var(--text-muted)] block">الموقع الإلكتروني</span>
+          <a id="detailWebsiteLink" href="#" target="_blank" rel="noopener" class="text-gold-600 dark:text-gold-400 font-bold hover:underline inline-flex items-center gap-1 mt-0.5">
+            <i class="ph ph-globe"></i> زيارة الموقع
+          </a>
+        </div>
+      </div>
+
+      <!-- Timestamped Team Notes Log -->
+      <div class="space-y-2.5">
+        <label class="block text-xs font-black">سجل ملاحظات الفريق الميدانية:</label>
+        <div id="detailNotesHistory" class="p-3.5 rounded-2xl surface-alt text-xs leading-relaxed whitespace-pre-line max-h-36 overflow-y-auto text-[var(--text-secondary)]">
+          لا توجد ملاحظات مسجلة بعد.
+        </div>
+        <div class="flex gap-2">
+          <input id="detailNoteInput" type="text" placeholder="أضف ملاحظة جديدة (سيتم توقيعها باسمك وتاريخ اليوم)..."
+                 class="flex-1 px-4 py-2.5 rounded-full surface-alt text-sm focus:outline-none focus:border-gold-500" />
+          <button id="detailNoteBtn" onclick="appendFacilityNote()" class="px-5 py-2.5 rounded-full gold-gradient text-navy-950 font-black text-xs shadow hover:opacity-95">
+            إضافة ومزامنة
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SHEET 2: ADVANCED FILTERS ==================== -->
+  <div id="filterSheetBackdrop" onclick="closeSheetOnBackdrop(event, 'filterSheetBackdrop')" class="sheet-backdrop fixed inset-0 z-40 flex items-end md:items-center justify-center p-0 md:p-4">
+    <div class="sheet-panel w-full max-w-lg max-h-[90vh] overflow-y-auto bg-[var(--bg-surface-solid)] border border-gold-500/35 rounded-t-[32px] md:rounded-[32px] shadow-2xl p-5 sm:p-6 pb-10 space-y-4">
+      <div class="w-12 h-1.5 rounded-full bg-slate-300 dark:bg-navy-600 mx-auto md:hidden"></div>
+      <div class="flex items-center justify-between">
+        <h3 class="font-black text-lg">تصفية وترتيب المنشآت</h3>
+        <button onclick="resetAllFilters()" class="text-xs font-bold text-red-500 hover:underline">إعادة ضبط الكل</button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold mb-1">المدينة</label>
+          <select id="filterCitySelect" class="w-full p-3 rounded-2xl surface-alt text-sm"></select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">القطاع</label>
+          <select id="filterSectorSelect" class="w-full p-3 rounded-2xl surface-alt text-sm"></select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">حالة المتابعة</label>
+          <select id="filterStatusSelect" class="w-full p-3 rounded-2xl surface-alt text-sm">
+            <option value="all">جميع الحالات</option>
+            <option value="new">جديد</option>
+            <option value="contacted">تم التواصل</option>
+            <option value="interested">مهتم</option>
+            <option value="quoted">عرض سعر</option>
+            <option value="contracted">تم التعاقد</option>
+            <option value="excluded">مستبعد</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">مستوى الأولوية</label>
+          <select id="filterPrioritySelect" class="w-full p-3 rounded-2xl surface-alt text-sm">
+            <option value="all">جميع الأولويات</option>
+            <option value="A">أولوية A (كبرى)</option>
+            <option value="B">أولوية B (متوسطة)</option>
+            <option value="C">أولوية C (قياسية)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">الترتيب حسب</label>
+          <select id="filterSortSelect" class="w-full p-3 rounded-2xl surface-alt text-sm">
+            <option value="recent">الأحدث تحديثاً</option>
+            <option value="priority">الأولوية (A أولاً)</option>
+            <option value="name">الاسم أبجدياً (أ - ي)</option>
+            <option value="city">المدينة</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="pt-2 flex gap-2">
+        <button onclick="applyFiltersFromSheet()" class="flex-1 py-3 rounded-full gold-gradient text-navy-950 font-black text-sm shadow">
+          تطبيق الفلاتر
+        </button>
+        <button onclick="closeModal('filterSheetBackdrop')" class="px-5 py-3 rounded-full surface-alt font-bold text-sm">
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: ADD / EDIT FACILITY ==================== -->
+  <div id="facilityFormBackdrop" onclick="closeSheetOnBackdrop(event, 'facilityFormBackdrop')" class="sheet-backdrop fixed inset-0 z-40 flex items-end md:items-center justify-center p-0 md:p-4">
+    <div class="sheet-panel w-full max-w-xl max-h-[92vh] overflow-y-auto bg-[var(--bg-surface-solid)] border border-gold-500/35 rounded-t-[32px] md:rounded-[32px] shadow-2xl p-5 sm:p-6 pb-10 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="facilityFormTitle" class="font-black text-lg">إضافة منشأة جديدة</h3>
+        <button onclick="closeModal('facilityFormBackdrop')" class="w-9 h-9 rounded-full surface-alt flex items-center justify-center"><i class="ph-bold ph-x"></i></button>
+      </div>
+
+      <form onsubmit="handleSaveFacilityForm(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <input type="hidden" id="formFacilityId" />
+
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold mb-1">اسم المنشأة / الشركة *</label>
+          <input id="formName" type="text" required placeholder="مثال: مستشفى المملكة التخصصي" class="w-full p-3 rounded-2xl surface-alt" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">المدينة *</label>
+          <select id="formCity" required class="w-full p-3 rounded-2xl surface-alt"></select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">القطاع *</label>
+          <select id="formSector" required class="w-full p-3 rounded-2xl surface-alt"></select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">الأولوية</label>
+          <select id="formPriority" class="w-full p-3 rounded-2xl surface-alt">
+            <option value="A">أولوية A</option>
+            <option value="B" selected>أولوية B</option>
+            <option value="C">أولوية C</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">حالة المتابعة</label>
+          <select id="formStatus" class="w-full p-3 rounded-2xl surface-alt">
+            <option value="new">جديد</option>
+            <option value="contacted">تم التواصل</option>
+            <option value="interested">مهتم</option>
+            <option value="quoted">عرض سعر</option>
+            <option value="contracted">تم التعاقد</option>
+            <option value="excluded">مستبعد</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">اسم المسؤول</label>
+          <input id="formContactName" type="text" placeholder="مثال: أ. خالد العتيبي" class="w-full p-3 rounded-2xl surface-alt" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">المنصب</label>
+          <input id="formContactRole" type="text" placeholder="مدير الأمن والسلامة" class="w-full p-3 rounded-2xl surface-alt" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">رقم الجوال (واتساب)</label>
+          <input id="formMobile" type="text" dir="ltr" placeholder="9665XXXXXXXX" class="w-full p-3 rounded-2xl surface-alt text-right" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">الهاتف الثابت</label>
+          <input id="formPhone" type="text" dir="ltr" placeholder="011XXXXXXX" class="w-full p-3 rounded-2xl surface-alt text-right" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">البريد الإلكتروني</label>
+          <input id="formEmail" type="email" placeholder="security@company.sa" class="w-full p-3 rounded-2xl surface-alt" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">الموقع الإلكتروني</label>
+          <input id="formWebsite" type="text" placeholder="https://company.sa" class="w-full p-3 rounded-2xl surface-alt" />
+        </div>
+
+        <div class="sm:col-span-2 pt-2 flex gap-2">
+          <button type="submit" class="flex-1 py-3 rounded-full gold-gradient text-navy-950 font-black shadow">حفظ ومزامنة المنشأة</button>
+          <button type="button" onclick="closeModal('facilityFormBackdrop')" class="px-5 py-3 rounded-full surface-alt font-bold">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM CONFIRMATION DIALOG ==================== -->
+  <div id="confirmDialogBackdrop" class="sheet-backdrop fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="sheet-panel w-full max-w-sm bg-[var(--bg-surface-solid)] border border-gold-500/40 rounded-[28px] p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0">
+          <i class="ph-bold ph-warning-circle text-2xl"></i>
+        </div>
+        <div>
+          <h4 id="confirmDialogTitle" class="font-black text-base">تأكيد الإجراء</h4>
+          <p id="confirmDialogMessage" class="text-xs text-[var(--text-secondary)] mt-0.5">هل أنت متأكد من المتابعة؟</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('confirmDialogBackdrop')" class="px-4 py-2 rounded-full surface-alt text-xs font-bold">إلغاء</button>
+        <button id="confirmDialogYesBtn" class="px-4 py-2 rounded-full gold-gradient text-navy-950 text-xs font-black">نعم، متابعة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none w-[92%] max-w-md"></div>
+
+  <!-- ==================== APPLICATION LOGIC + EMBEDDED GOOGLE SHEETS SYNC + PIN LOCK ==================== -->
+  <script>
+    // ==================== 1. HARDCODED PRODUCTION GOOGLE APPS SCRIPT URL ====================
+    const API_BASE_URL = window.AL_FAREEQ_API_BASE || window.location.origin;
+    let authToken = null;
+    let currentUser = null;
+
+    const STORAGE_KEYS = {
+      SETTINGS: "alfareeq_settings_v3",
+      FACILITIES: "alfareeq_facilities_v3",
+      TASKS: "alfareeq_tasks_v3",
+      LOGS: "alfareeq_logs_v3"
+    };
+
+    // ==================== 2. AUTHENTICATION + API DATA ACCESS ====================
+    async function apiRequest(path, options = {}) {
+      if (!API_BASE_URL) throw new Error("API_BASE_URL is not configured");
+      const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+      if (authToken) headers.Authorization = `Bearer ${authToken}`;
+      const res = await fetch(`${API_BASE_URL}${path}`, { ...options, headers });
+      if (!res.ok) throw new Error((await res.text()) || `HTTP ${res.status}`);
+      return res.status === 204 ? null : res.json();
+    }
+
+    async function submitLogin(event) {
+      event.preventDefault();
+      const error = document.getElementById("authError");
+      const button = document.getElementById("loginButton");
+      error.textContent = ""; button.disabled = true; button.textContent = "جاري التحقق...";
+      try {
+        const data = await apiRequest("/auth/login", { method: "POST", body: JSON.stringify({ identifier: document.getElementById("loginIdentifier").value.trim(), password: document.getElementById("loginPassword").value }) });
+        authToken = data.token; currentUser = data.user || {}; state.ui.role = currentUser.role || "employee";
+        document.getElementById("authOverlay").classList.add("hidden");
+        applyRoleVisibility(); await loadFromDatabase(); startRealtimeUpdates(); renderAll();
+      } catch (err) { error.textContent = API_BASE_URL ? "بيانات الدخول غير صحيحة أو تعذر الاتصال بالخادم." : "لم يتم ضبط رابط API بعد. ضع AL_FAREEQ_API_BASE قبل تشغيل الصفحة."; }
+      finally { button.disabled = false; button.textContent = "تسجيل الدخول"; }
+    }
+    window.submitLogin = submitLogin;
+
+    async function loadFromDatabase() {
+      const data = await apiRequest("/bootstrap");
+      state.facilities = Array.isArray(data.facilities) ? data.facilities : [];
+      state.tasks = Array.isArray(data.tasks) ? data.tasks : [];
+      state.logs = Array.isArray(data.logs) ? data.logs : [];
+      state.settings = { ...state.settings, ...(data.settings || {}) };
+      if (currentUser) currentUser.team = Array.isArray(data.users) ? data.users : [];
+      document.getElementById("adminLastRefresh")?.replaceChildren(document.createTextNode(new Date().toLocaleTimeString("ar-SA")));
+    }
+    async function refreshAdminData() { try { await loadFromDatabase(); renderAll(); renderAdminPanel(); showToast("تم تحديث بيانات الإدارة", "success"); } catch { showToast("تعذر تحديث بيانات الإدارة", "info"); } }
+    function canManageFacilities() { return state.ui.role === "admin"; }
+
+    function applyRoleVisibility() {
+      const isAdmin = canManageFacilities();
+      document.getElementById("adminNavButton")?.classList.toggle("hidden", !isAdmin);
+      document.getElementById("adminNavButton")?.classList.toggle("flex", isAdmin);
+      // Editing facility data is reserved for administrators. The server enforces
+      // the same rule, this only keeps the interface honest.
+      document.getElementById("addFacilityBtn")?.classList.toggle("hidden", !isAdmin);
+      document.getElementById("addFacilityHeroBtn")?.classList.toggle("hidden", !isAdmin);
+    }
+    async function startRealtimeUpdates() {
+      // The session token never travels in the URL. The server issues a single
+      // use ticket that the event stream accepts instead.
+      if (!API_BASE_URL || !authToken) return;
+      let source = null;
+      const startPolling = () => {
+        source?.close();
+        document.getElementById("realtimeModeLabel")?.replaceChildren(document.createTextNode("Polling مشروط كل 20 ثانية"));
+        setInterval(async () => { try { await loadFromDatabase(); renderAll(); } catch {} }, 20000);
+      };
+      try {
+        const ticketResponse = await fetch(`${API_BASE_URL}/events/ticket`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${authToken}` }
+        });
+        if (!ticketResponse.ok) throw new Error("ticket_failed");
+        const ticketData = await ticketResponse.json();
+        source = new EventSource(`${API_BASE_URL}/events?ticket=${encodeURIComponent(ticketData.ticket)}`);
+        source.addEventListener("refresh", async () => { await loadFromDatabase(); renderAll(); });
+        source.onerror = () => startPolling();
+      } catch { startPolling(); }
+    }
+
+    // ==================== 3. CONSTANTS & ACCURATE KSA GEOGRAPHY ====================
+    const CITIES_META = [
+      { name: "الرياض", x: 326, y: 266, weight: 88 },
+      { name: "جدة", x: 178, y: 334, weight: 62 },
+      { name: "الدمام", x: 482, y: 215, weight: 44 },
+      { name: "الخبر", x: 492, y: 228, weight: 32 },
+      { name: "مكة المكرمة", x: 196, y: 344, weight: 28 },
+      { name: "المدينة المنورة", x: 184, y: 264, weight: 22 },
+      { name: "الظهران", x: 476, y: 226, weight: 16 },
+      { name: "الجبيل", x: 462, y: 192, weight: 15 },
+      { name: "تبوك", x: 102, y: 124, weight: 12 },
+      { name: "القصيم/بريدة", x: 268, y: 204, weight: 12 },
+      { name: "الأحساء", x: 462, y: 258, weight: 11 },
+      { name: "حائل", x: 225, y: 158, weight: 9 },
+      { name: "الطائف", x: 206, y: 354, weight: 9 },
+      { name: "أبها", x: 244, y: 432, weight: 8 },
+      { name: "خميس مشيط", x: 258, y: 428, weight: 7 },
+      { name: "ينبع", x: 146, y: 274, weight: 6 },
+      { name: "جازان", x: 246, y: 474, weight: 5 },
+      { name: "نجران", x: 294, y: 458, weight: 4 },
+      { name: "الباحة", x: 218, y: 386, weight: 3 }
+    ];
+
+    const SECTORS_META = [
+      { name: "المستشفيات", icon: "ph-heartbeat", color: "text-rose-500" },
+      { name: "المجمعات التجارية", icon: "ph-shopping-bag", color: "text-amber-500" },
+      { name: "المصانع", icon: "ph-factory", color: "text-sky-500" },
+      { name: "المستودعات", icon: "ph-warehouse", color: "text-emerald-500" },
+      { name: "الفنادق", icon: "ph-buildings", color: "text-purple-400" },
+      { name: "المشاريع الإنشائية", icon: "ph-hard-hat", color: "text-yellow-500" },
+      { name: "الأغذية والأدوية", icon: "ph-pill", color: "text-orange-500" },
+      { name: "التقنية والاتصالات", icon: "ph-cpu", color: "text-indigo-400" },
+      { name: "المصارف والتمويل", icon: "ph-bank", color: "text-teal-500" },
+      { name: "الطاقة والبتروكيماويات", icon: "ph-lightning", color: "text-gold-500" },
+      { name: "المجمعات السكنية", icon: "ph-house-line", color: "text-cyan-500" },
+      { name: "التعليم والجامعات", icon: "ph-graduation-cap", color: "text-blue-400" }
+    ];
+
+    const STATUS_META = {
+      new: { label: "جديد", badge: "bg-slate-500/15 text-slate-600 dark:text-slate-300" },
+      contacted: { label: "تم التواصل", badge: "bg-sky-500/15 text-sky-700 dark:text-sky-300" },
+      interested: { label: "مهتم", badge: "bg-purple-500/15 text-purple-700 dark:text-purple-300" },
+      quoted: { label: "عرض سعر", badge: "bg-amber-500/15 text-amber-700 dark:text-amber-300" },
+      contracted: { label: "تم التعاقد", badge: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" },
+      excluded: { label: "مستبعد", badge: "bg-rose-500/15 text-rose-700 dark:text-rose-300" }
+    };
+
+    const DEFAULT_WHATSAPP_TEMPLATE = `السلام عليكم ورحمة الله وبركاته {manager}،
+معكم {sender} من شركة *{company}* (AL FAREEQ SECURITY SERVICES).
+نود تقديم حلولنا المتكاملة في مجال الحراسات الأمنية المدنية وأنظمة السلامة المهنية وتأمين المنشآت لـ *{company_name}* في {city}، بكوادر سعودية معتمدة وإشراف ميداني على مدار الساعة 24/7.
+يسعدنا التنسيق لزيارة ميدانية أو إرسال عرض الأسعار المخصص لكم.`;
+
+    // The synthetic 387 facility seed was removed: the managed database is
+    // the single source of truth and the dashboard starts empty.
+    const state = {
+      apiUrl: API_BASE_URL,
+      isSyncing: false,
+      autoSyncTimer: null,
+      facilities: [],
+      tasks: [],
+      logs: [],
+      settings: {
+        userName: "مدير العمليات",
+        companyName: "الفريق الأمني",
+        whatsappTemplate: DEFAULT_WHATSAPP_TEMPLATE,
+        quickNote: "",
+        autoSync: true
+      },
+      ui: {
+        activeTab: "home",
+        role: null,
+        selectedMapCity: "الرياض",
+        searchQuery: "",
+        filterCity: "all",
+        filterSector: "all",
+        filterStatus: "all",
+        filterPriority: "all",
+        sortBy: "recent",
+        currentPage: 1,
+        pageSize: 18,
+        activeFacilityId: null,
+        taskSubTab: "pending",
+        activityFilter: "all"
+      }
+    };
+
+    // ==================== 6. INITIALIZATION ====================
+    function initApp() {
+      initTheme();
+      renderDates();
+      populateFormSelects();
+      document.getElementById("authOverlay").classList.remove("hidden");
+    }
+
+
+    function saveLocalCache() {
+      // Database is authoritative; localStorage is intentionally not used for business data.
+      return;
+      /*
+      try {
+        localStorage.setItem(STORAGE_KEYS.FACILITIES, JSON.stringify(state.facilities));
+        localStorage.setItem(STORAGE_KEYS.TASKS, JSON.stringify(state.tasks));
+        localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(state.logs));
+        localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(state.settings));
+      } catch (e) {}
+    }
+
+      */
+    }
+
+    // ==================== 7. DATABASE API COMPATIBILITY LAYER ====================
+    function updateCloudConnectionUI() {
+      const dot = document.getElementById("syncDot");
+      const text = document.getElementById("syncText");
+      const settingsBadge = document.getElementById("settingsConnectionBadge");
+      const apiInput = document.getElementById("settingApiUrl");
+
+      apiInput.value = API_BASE_URL;
+      dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+      text.textContent = "متصل";
+      settingsBadge.className = "px-3 py-1 rounded-full text-xs font-black bg-emerald-500/15 text-emerald-500";
+      settingsBadge.textContent = "متصل تلقائياً بالسحابة 🟢";
+    }
+
+    function setSyncingVisual(syncing) {
+      state.isSyncing = syncing;
+      const dot = document.getElementById("syncDot");
+      const text = document.getElementById("syncText");
+      const icon = document.getElementById("manualSyncIcon");
+
+      if (syncing) {
+        dot.className = "w-2 h-2 rounded-full bg-sky-400 animate-ping";
+        text.textContent = "مزامنة...";
+        if (icon) icon.classList.add("animate-spin");
+      } else {
+        if (icon) icon.classList.remove("animate-spin");
+        updateCloudConnectionUI();
+      }
+    }
+
+    async function postToManagedApi(payloadObj) {
+      try {
+        if (payloadObj.action === "upsertTask") await apiRequest("/tasks", { method: "POST", body: JSON.stringify(payloadObj.task) });
+        else if (payloadObj.action === "deleteTask") await apiRequest(`/tasks/${encodeURIComponent(payloadObj.id)}`, { method: "DELETE" });
+        else if (payloadObj.action === "appendLog") await apiRequest("/logs", { method: "POST", body: JSON.stringify(payloadObj.log) });
+        document.getElementById("lastSyncTimestamp")?.replaceChildren(document.createTextNode(`آخر مزامنة: ${new Date().toLocaleTimeString("ar-SA")}`));
+        return true;
+      } catch (err) { console.error("Managed API error:", err); return false; }
+    }
+
+    window.syncFromDatabase = async function (showFeedback = false) {
+      if (!authToken) return;
+      setSyncingVisual(true);
+      try {
+        await loadFromDatabase();
+        renderAll();
+        if (state.ui.activeFacilityId && document.getElementById("facilityDetailBackdrop").classList.contains("open")) {
+          refreshOpenFacilitySheet();
+        }
+        document.getElementById("lastSyncTimestamp").textContent = `آخر مزامنة: ${new Date().toLocaleTimeString("ar-SA")}`;
+        if (showFeedback) showToast("تم تحديث البيانات من قاعدة البيانات", "success");
+      } catch (err) {
+        console.error("Sync error:", err);
+        if (showFeedback) showToast("تعذر الوصول لقاعدة البيانات مؤقتاً", "info");
+      } finally {
+        setSyncingVisual(false);
+      }
+    };
+
+    window.connectAndSaveApiUrl = async function () {
+      state.apiUrl = API_BASE_URL;
+      updateCloudConnectionUI();
+      startAutoSyncLoop();
+      try { await loadFromDatabase(); renderAll(); showToast("تم الاتصال بقاعدة البيانات المُدارة", "success"); } catch { showToast("تعذر تحديث البيانات", "info"); }
+    };
+
+
+    function startAutoSyncLoop() {
+      stopAutoSyncLoop();
+      if (!state.settings.autoSync) return;
+      state.autoSyncTimer = setInterval(async () => {
+        try { await loadFromDatabase(); renderAll(); } catch {}
+      }, 20000);
+    }
+
+    function stopAutoSyncLoop() {
+      if (state.autoSyncTimer) {
+        clearInterval(state.autoSyncTimer);
+        state.autoSyncTimer = null;
+      }
+    }
+
+    window.toggleAutoSyncSetting = function () {
+      state.settings.autoSync = document.getElementById("settingAutoSync").checked;
+      saveLocalCache();
+      if (state.settings.autoSync) startAutoSyncLoop();
+      else stopAutoSyncLoop();
+    };
+
+    // ==================== 8. CLOUD-SYNCED MUTATION WRAPPERS ====================
+    async function persistFacility(facility) {
+      facility.updatedBy = state.settings.userName || "موظف الفريق";
+      facility.updatedAt = Date.now();
+
+      const idx = state.facilities.findIndex(f => f.id === facility.id);
+      if (idx >= 0) state.facilities[idx] = facility;
+      else state.facilities.unshift(facility);
+
+      saveLocalCache();
+      renderAll();
+
+      if (API_BASE_URL) {
+        const method = idx >= 0 ? "PATCH" : "POST";
+        const endpoint = idx >= 0 ? `/companies/${encodeURIComponent(facility.id)}` : "/companies";
+        await apiRequest(endpoint, { method, body: JSON.stringify(facility) });
+      }
+    }
+
+    async function removeFacility(facilityId) {
+      state.facilities = state.facilities.filter(f => f.id !== facilityId);
+      saveLocalCache();
+      renderAll();
+
+      if (API_BASE_URL) {
+        await apiRequest(`/companies/${encodeURIComponent(facilityId)}`, { method: "DELETE" });
+      }
+    }
+
+    async function persistTask(task) {
+      const idx = state.tasks.findIndex(t => t.id === task.id);
+      if (idx >= 0) state.tasks[idx] = task;
+      else state.tasks.unshift(task);
+
+      saveLocalCache();
+      renderTasks();
+      updateBadges();
+
+      if (state.apiUrl) {
+        await postToManagedApi({ action: "upsertTask", task });
+      }
+    }
+
+    async function removeTask(taskId) {
+      state.tasks = state.tasks.filter(t => t.id !== taskId);
+      saveLocalCache();
+      renderTasks();
+      updateBadges();
+
+      if (state.apiUrl) {
+        await postToManagedApi({ action: "deleteTask", id: taskId });
+      }
+    }
+
+    async function recordActivity(type, title, detail) {
+      const actor = state.settings.userName || "موظف الفريق";
+      const logEntry = {
+        id: `log_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+        type,
+        title,
+        detail,
+        actor,
+        timestamp: Date.now()
+      };
+      state.logs.unshift(logEntry);
+      saveLocalCache();
+      renderActivities();
+      updateBadges();
+
+      if (state.apiUrl) {
+        await postToManagedApi({ action: "appendLog", log: logEntry });
+      }
+    }
+
+    // ==================== 9. THEME & DATES (FIXED HIJRI + GREGORIAN) ====================
+    function initTheme() {
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      updateThemeIcon(current);
+    }
+
+    window.toggleTheme = function () {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      updateThemeIcon(next);
+      showToast(next === "dark" ? "تم تفعيل الوضع الليلي الملكي" : "تم تفعيل الوضع النهاري الناعم", "info");
+      if (state.facilities.length) renderExecutiveAnalytics();
+    };
+
+    function updateThemeIcon(theme) {
+      const icon = document.getElementById("themeIcon");
+      if (icon) {
+        icon.className = theme === "dark" ? "ph-bold ph-sun text-sm sm:text-base text-gold-400" : "ph-bold ph-moon text-sm sm:text-base text-navy-900";
+      }
+    }
+
+    function renderDates() {
+      const now = new Date();
+      // Hijri Date
+      try {
+        const hijri = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", {
+          day: "numeric", month: "long", year: "numeric"
+        }).format(now);
+        document.querySelector("#hijriDateDisplay span").textContent = hijri;
+      } catch {
+        document.querySelector("#hijriDateDisplay span").textContent = "التقويم الهجري";
+      }
+
+      // Explicit Gregorian Calendar Date (u-ca-gregory prevents Safari/iOS from defaulting ar-SA to Hijri!)
+      try {
+        const greg = new Intl.DateTimeFormat("ar-SA-u-ca-gregory", {
+          weekday: "long", day: "numeric", month: "long", year: "numeric"
+        }).format(now);
+        document.querySelector("#gregorianDateDisplay span").textContent = `${greg} م`;
+      } catch {
+        document.querySelector("#gregorianDateDisplay span").textContent = now.toLocaleDateString("en-GB");
+      }
+    }
+
+
+
+    // ==================== EXECUTIVE ANALYTICS ENGINE ====================
+    const analyticsState = { charts: {}, sort: "priority", direction: "asc" };
+    const analyticsPalette = ["#D4AF37", "#38BDF8", "#10B981", "#A78BFA", "#FB7185", "#F59E0B", "#22D3EE", "#94A3B8"];
+
+    function analyticsFilteredFacilities() {
+      const city = document.getElementById("analyticsCityFilter")?.value || "all";
+      const sector = document.getElementById("analyticsSectorFilter")?.value || "all";
+      const status = document.getElementById("analyticsStatusFilter")?.value || "all";
+      return state.facilities.filter(f => (city === "all" || f.city === city) && (sector === "all" || f.sector === sector) && (status === "all" || f.status === status));
+    }
+
+    function populateAnalyticsFilters() {
+      const fields = [["analyticsCityFilter", "city", "كل المدن"], ["analyticsSectorFilter", "sector", "كل القطاعات"], ["analyticsStatusFilter", "status", "كل الحالات"]];
+      fields.forEach(([id, field, allLabel]) => {
+        const el = document.getElementById(id); if (!el) return;
+        const previous = el.value || "all";
+        const values = [...new Set(state.facilities.map(f => f[field]).filter(Boolean))].sort((a,b) => String(a).localeCompare(String(b), "ar"));
+        el.innerHTML = `<option value="all">${allLabel}</option>` + values.map(v => `<option value="${escapeHtml(v)}">${field === "status" ? (STATUS_META[v]?.label || v) : escapeHtml(v)}</option>`).join("");
+        el.value = values.includes(previous) ? previous : "all";
+        el.onchange = renderExecutiveAnalytics;
+      });
+    }
+
+    function chartTextColor() { return getComputedStyle(document.documentElement).getPropertyValue("--text-secondary").trim() || "#CBD5E1"; }
+    function chartGridColor() { return document.documentElement.getAttribute("data-theme") === "dark" ? "rgba(255,255,255,.08)" : "rgba(11,26,54,.08)"; }
+    function destroyAnalyticsCharts() { Object.values(analyticsState.charts).forEach(c => c?.destroy()); analyticsState.charts = {}; }
+    function makeChart(id, config) { const canvas = document.getElementById(id); if (!canvas || typeof Chart === "undefined") return null; return new Chart(canvas.getContext("2d"), config); }
+    function baseOptions() { return { responsive: true, maintainAspectRatio: false, animation: { duration: 480 }, plugins: { legend: { labels: { color: chartTextColor(), font: { family: "Rubik" }, usePointStyle: true, padding: 16 } }, tooltip: { rtl: true, titleFont: { family: "Rubik" }, bodyFont: { family: "Rubik" } } }, scales: { x: { ticks: { color: chartTextColor(), font: { family: "Rubik", size: 10 } }, grid: { color: chartGridColor() } }, y: { beginAtZero: true, ticks: { color: chartTextColor(), font: { family: "Rubik", size: 10 }, precision: 0 }, grid: { color: chartGridColor() } } } }; }
+
+    function renderExecutiveAnalytics() {
+      if (!document.getElementById("executiveAnalytics") || !state.facilities.length) return;
+      populateAnalyticsFilters();
+      const list = analyticsFilteredFacilities();
+      const total = list.length;
+      const active = list.filter(f => ["contacted", "interested", "quoted", "contracted"].includes(f.status)).length;
+      const contracted = list.filter(f => f.status === "contracted").length;
+      const priorityA = list.filter(f => f.priority === "A").length;
+      document.getElementById("analyticsTotal").textContent = total.toLocaleString("ar-SA");
+      document.getElementById("analyticsEngagement").textContent = `${total ? Math.round(active / total * 100) : 0}%`;
+      document.getElementById("analyticsEngagementSub").textContent = `${active.toLocaleString("ar-SA")} فرصة نشطة`;
+      document.getElementById("analyticsConversion").textContent = `${total ? Math.round(contracted / total * 100) : 0}%`;
+      document.getElementById("analyticsConversionSub").textContent = `${contracted.toLocaleString("ar-SA")} عقد معتمد`;
+      document.getElementById("analyticsPriorityA").textContent = priorityA.toLocaleString("ar-SA");
+      destroyAnalyticsCharts();
+
+      const text = chartTextColor();
+      const statuses = Object.keys(STATUS_META);
+      const statusLabels = statuses.map(s => STATUS_META[s].label);
+      const statusData = statuses.map(s => list.filter(f => f.status === s).length);
+      const common = baseOptions();
+      analyticsState.charts.pipeline = makeChart("pipelineChart", { type: "bar", data: { labels: statusLabels, datasets: [{ label: "المنشآت", data: statusData, backgroundColor: analyticsPalette, borderRadius: 10, borderSkipped: false }] }, options: { ...common, plugins: { ...common.plugins, legend: { display: false } } } });
+
+      const sectorCounts = {}; list.forEach(f => sectorCounts[f.sector] = (sectorCounts[f.sector] || 0) + 1);
+      const sectors = Object.entries(sectorCounts).sort((a,b) => b[1] - a[1]).slice(0, 8);
+      analyticsState.charts.sector = makeChart("sectorChart", { type: "doughnut", data: { labels: sectors.map(x => x[0]), datasets: [{ data: sectors.map(x => x[1]), backgroundColor: analyticsPalette, borderColor: "transparent", borderWidth: 2 }] }, options: { ...common, cutout: "65%", scales: {}, plugins: { ...common.plugins, legend: { position: "bottom", labels: { color: text, font: { family: "Rubik", size: 10 }, usePointStyle: true, padding: 10 } } } } });
+
+      const cityCounts = {}; list.forEach(f => cityCounts[f.city] = (cityCounts[f.city] || 0) + 1);
+      const cities = Object.entries(cityCounts).sort((a,b) => b[1] - a[1]).slice(0, 10);
+      analyticsState.charts.city = makeChart("cityChart", { type: "bar", data: { labels: cities.map(x => x[0].split("/")[0]), datasets: [{ label: "منشأة", data: cities.map(x => x[1]), backgroundColor: "rgba(212,175,55,.78)", borderColor: "#D4AF37", borderWidth: 1, borderRadius: 8 }] }, options: { ...common, indexAxis: "y", plugins: { ...common.plugins, legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { color: text, precision: 0 }, grid: { color: chartGridColor() } }, y: { ticks: { color: text, font: { family: "Rubik", size: 10 } }, grid: { display: false } } } } });
+
+      const priorities = ["A", "B", "C"]; const priorityData = priorities.map(p => list.filter(f => f.priority === p).length);
+      analyticsState.charts.priority = makeChart("priorityChart", { type: "bar", data: { labels: ["أولوية A", "أولوية B", "أولوية C"], datasets: [{ label: "منشأة", data: priorityData, backgroundColor: ["#F59E0B", "#38BDF8", "#94A3B8"], borderRadius: 12, borderSkipped: false }] }, options: { ...common, plugins: { ...common.plugins, legend: { display: false } } } });
+      renderAnalyticsTable(list);
+    }
+
+    function renderAnalyticsTable(list) {
+      const prioOrder = { A: 1, B: 2, C: 3 };
+      const sorted = [...list].sort((a,b) => {
+        let av = a[analyticsState.sort], bv = b[analyticsState.sort];
+        if (analyticsState.sort === "priority") { av = prioOrder[av] || 9; bv = prioOrder[bv] || 9; }
+        const cmp = typeof av === "number" ? av - bv : String(av || "").localeCompare(String(bv || ""), "ar");
+        return analyticsState.direction === "asc" ? cmp : -cmp;
+      }).slice(0, 8);
+      document.getElementById("analyticsTableBody").innerHTML = sorted.length ? sorted.map(f => `<tr><td class="font-extrabold max-w-[220px] truncate">${escapeHtml(f.name)}</td><td>${escapeHtml(f.city)}</td><td>${escapeHtml(f.sector)}</td><td><span class="px-2 py-1 rounded-full text-[10px] font-black ${f.priority === "A" ? "bg-amber-500/15 text-amber-600 dark:text-amber-300" : f.priority === "B" ? "bg-sky-500/15 text-sky-600 dark:text-sky-300" : "bg-slate-500/15 text-slate-600 dark:text-slate-300"}">${escapeHtml(f.priority)}</span></td><td><span class="px-2 py-1 rounded-full text-[10px] font-bold ${STATUS_META[f.status]?.badge || "surface-alt"}">${escapeHtml(STATUS_META[f.status]?.label || f.status)}</span></td></tr>`).join("") : `<tr><td colspan="5" class="text-center text-[var(--text-muted)] py-8">لا توجد نتائج ضمن الفلاتر الحالية</td></tr>`;
+    }
+
+    window.sortAnalyticsTable = function(field) { if (analyticsState.sort === field) analyticsState.direction = analyticsState.direction === "asc" ? "desc" : "asc"; else { analyticsState.sort = field; analyticsState.direction = "asc"; } renderAnalyticsTable(analyticsFilteredFacilities()); };
+    window.resetAnalyticsFilters = function() { ["analyticsCityFilter", "analyticsSectorFilter", "analyticsStatusFilter"].forEach(id => { const el = document.getElementById(id); if (el) el.value = "all"; }); renderExecutiveAnalytics(); };
+
+
+
+    // ==================== ADMINISTRATION UI ====================
+    let pendingImportRows = [];
+    function renderAdminPanel() { if (state.ui.role !== "admin") return; renderAdminCompanies(); renderAdminUsers(); renderAdminTeamStats(); }
+    function renderAdminCompanies() { const el = document.getElementById("adminCompaniesList"); if (!el) return; document.getElementById("adminCompaniesCount").textContent = state.facilities.length.toLocaleString("ar-SA"); el.innerHTML = state.facilities.slice(0, 80).map(f => `<div class="admin-company-row"><div class="min-w-0"><strong class="block text-xs truncate">${escapeHtml(f.name)}</strong><span class="text-[10px] text-[var(--text-secondary)]">${escapeHtml(f.city)} • ${escapeHtml(f.sector)} • ${escapeHtml(STATUS_META[f.status]?.label || f.status)}</span></div><div class="admin-row-actions"><button onclick="openFacilityDetail(${jsArg(f.id)})" class="rounded-full surface-alt text-xs" title="تعديل"><i class="ph-bold ph-pencil-simple"></i></button><button onclick="deleteAdminCompany(${jsArg(f.id)})" class="rounded-full surface-alt text-red-500 text-xs" title="حذف"><i class="ph-bold ph-trash"></i></button></div></div>`).join("") || `<p class="text-xs text-[var(--text-muted)] text-center py-5">لا توجد شركات في قاعدة البيانات.</p>`; }
+    function renderAdminUsers() { const el = document.getElementById("adminUsersList"); if (!el) return; const users = currentUser?.team || []; el.innerHTML = users.length ? users.map(u => `<div class="admin-user-row"><div><strong class="block text-xs">${escapeHtml(u.name || u.email)}</strong><span class="text-[10px] text-[var(--text-secondary)]">${escapeHtml(u.role || "employee")} • ${u.active === false ? "موقوف" : "نشط"}</span></div><div class="admin-row-actions"><button onclick="resetAdminUser(${jsArg(u.id)})" class="px-2 rounded-full surface-alt text-[10px]">إعادة الرمز</button><button onclick="toggleAdminUser(${jsArg(u.id)}, ${u.active !== false})" class="px-2 rounded-full surface-alt text-[10px]">${u.active === false ? "تفعيل" : "إيقاف"}</button></div></div>`).join("") : `<p class="text-xs text-[var(--text-muted)] text-center py-5">ستظهر حسابات الموظفين بعد ربط endpoint الموظفين.</p>`; }
+    function renderAdminTeamStats() { const el = document.getElementById("adminTeamStats"); if (!el) return; const date = document.getElementById("adminActivityDate")?.value; const logs = state.logs.filter(l => !date || new Date(Number(l.timestamp)).toISOString().slice(0,10) === date); const by = {}; logs.forEach(l => { const name = l.actor || "غير محدد"; by[name] ||= { contacts:0, tasks:0, last:0 }; by[name].last = Math.max(by[name].last, Number(l.timestamp)||0); if (l.type === "whatsapp" || l.type === "status") by[name].contacts++; if (l.type === "task" && /إنجاز|إتمام/.test(l.title || "")) by[name].tasks++; }); el.innerHTML = Object.entries(by).sort((a,b)=>b[1].last-a[1].last).map(([name,x]) => `<div class="admin-user-row"><strong class="text-xs">${escapeHtml(name)}</strong><span class="text-[10px] text-[var(--text-secondary)]">تواصلات: ${x.contacts} • مهام مكتملة: ${x.tasks} • آخر نشاط: ${x.last ? new Date(x.last).toLocaleString("ar-SA") : "--"}</span></div>`).join("") || `<p class="text-xs text-[var(--text-muted)] text-center py-5">لا توجد أنشطة ضمن الفترة المحددة.</p>`; }
+    window.renderAdminTeamStats = renderAdminTeamStats;
+    window.openAdminCompanyModal = () => openAddFacilityModal();
+    window.openAdminUserModal = async () => {
+      const name = prompt("اسم الموظف");
+      const email = prompt("البريد الإلكتروني");
+      if (!name || !email) return;
+      try {
+        const created = await apiRequest("/admin/users", { method:"POST", body: JSON.stringify({ name: name.trim(), email: email.trim() }) });
+        await refreshAdminData();
+        alert(`تم إنشاء الحساب بنجاح\nالبريد: ${email.trim()}\nالرمز المؤقت: ${created.temporary_password}\nاحفظ الرمز وأرسله للموظف بأمان.`);
+      } catch (error) { showToast("تعذر إنشاء الحساب: تحقق من البريد أو صلاحية المدير", "info"); }
+    };
+    window.resetAdminUser = async id => {
+      try {
+        const result = await apiRequest(`/admin/users/${id}/reset-password`, { method:"POST" });
+        alert(`تم إصدار رمز مؤقت جديد: ${result.temporary_password}`);
+        await refreshAdminData();
+      } catch { showToast("تعذر إعادة تعيين الرمز", "info"); }
+    };
+    window.toggleAdminUser = async (id, active) => { try { await apiRequest(`/admin/users/${id}`, { method:"PATCH", body: JSON.stringify({ active: !active }) }); await refreshAdminData(); } catch { showToast("تعذر تحديث حالة الحساب", "info"); } };
+    window.deleteAdminCompany = async id => { if (!confirm("حذف الشركة نهائياً؟")) return; try { await apiRequest(`/admin/companies/${id}`, { method:"DELETE" }); await refreshAdminData(); } catch { showToast("تعذر حذف الشركة", "info"); } };
+    window.clearAllFacilities = async () => { if (!confirm("سيتم حذف جميع المنشآت الحالية. هل تتابع؟")) return; try { await apiRequest("/admin/companies/clear", { method:"POST", body: JSON.stringify({ reason:"remove_demo_data" }) }); state.facilities = []; renderAll(); renderAdminPanel(); showToast("تم حذف البيانات التجريبية", "success"); } catch { showToast("تعذر حذف البيانات التجريبية", "info"); } };
+    window.previewAdminImport = async event => {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const buf = await file.arrayBuffer();
+        const wb = XLSX.read(buf, { type:"array", raw:false, codepage:65001, cellText:true });
+        const ws = wb.Sheets[wb.SheetNames[0]];
+        pendingImportRows = XLSX.utils.sheet_to_json(ws, { defval:"", raw:false }).map(row => Object.fromEntries(Object.entries(row).map(([key, value]) => [String(key).replace(/^\uFEFF/, "").trim(), String(value ?? "").trim()])));
+        document.getElementById("adminImportSummary").textContent = `تمت قراءة ${pendingImportRows.length.toLocaleString("ar-SA")} سجل من ${file.name}. اختر طريقة التكرار ثم اضغط رفع وتحديث.`;
+      } catch (error) {
+        pendingImportRows = [];
+        document.getElementById("adminImportSummary").textContent = "تعذر قراءة الملف. استخدم CSV بترميز UTF-8 أو Excel صالح.";
+        showToast("تعذر قراءة ملف الاستيراد", "info");
+      }
+    };
+    window.commitAdminImport = async () => {
+      if (!pendingImportRows.length) { showToast("اختر ملفاً صالحاً أولاً", "info"); return; }
+      try {
+        const result = await apiRequest("/admin/companies/import", { method:"POST", body: JSON.stringify({ mode: document.getElementById("adminDuplicateMode").value, rows: pendingImportRows }) });
+        pendingImportRows = [];
+        document.getElementById("adminImportFile").value = "";
+        await refreshAdminData();
+        showToast(`تم الاستيراد: أضيف ${result.added}، حُدّث ${result.updated}، وتجاهل ${result.skipped}`, "success");
+      } catch (error) { showToast("تعذر استيراد الملف: تحقق من الأعمدة والاتصال", "info"); }
+    };
+
+    // ==================== 10. RENDERING ENGINE ====================
+    function renderAll() {
+      syncSettingsToUI();
+      renderHeroAndMap();
+      renderKPIs();
+      renderExecutiveAnalytics();
+      renderAdminPanel();
+      renderSectorsGrid();
+      renderQuickPriorityList();
+      renderFacilitiesDirectory();
+      renderTasks();
+      renderActivities();
+      updateBadges();
+      populateTaskFacilityDropdown();
+    }
+
+    function syncSettingsToUI() {
+      document.getElementById("welcomeUserName").textContent = state.settings.userName || "مدير العمليات";
+      document.getElementById("settingUserName").value = state.settings.userName || "";
+      document.getElementById("settingCompanyName").value = state.settings.companyName || "الفريق الأمني";
+      document.getElementById("settingWhatsappTemplate").value = state.settings.whatsappTemplate || DEFAULT_WHATSAPP_TEMPLATE;
+      const autoSyncEl = document.getElementById("settingAutoSync");
+      if (autoSyncEl) autoSyncEl.checked = state.settings.autoSync !== false;
+
+      const noteEl = document.getElementById("quickNoteInput");
+      if (document.activeElement !== noteEl) {
+        noteEl.value = state.settings.quickNote || "";
+      }
+    }
+
+    function renderHeroAndMap() {
+      document.getElementById("heroTotalCount").textContent = state.facilities.length;
+
+      const cityCounts = {};
+      state.facilities.forEach(f => {
+        cityCounts[f.city] = (cityCounts[f.city] || 0) + 1;
+      });
+
+      const topCities = CITIES_META.slice(0, 6);
+      document.getElementById("heroCityChips").innerHTML = topCities.map(c => {
+        const count = cityCounts[c.name] || 0;
+        const isSelected = state.ui.selectedMapCity === c.name;
+        return `
+          <button onclick="selectMapCity(${jsArg(c.name)})"
+                  class="px-3 py-1 rounded-full text-xs font-extrabold transition flex items-center gap-1.5 ${
+                    isSelected
+                      ? "gold-gradient text-navy-950 shadow-md"
+                      : "bg-white/10 text-slate-200 hover:bg-white/20 border border-white/10"
+                  }">
+            <span>${escapeHtml(c.name)}</span>
+            <span class="opacity-80 text-[10px]">(${count})</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("ksaPinsLayer").innerHTML = CITIES_META.map(c => {
+        const count = cityCounts[c.name] || 0;
+        const isSelected = state.ui.selectedMapCity === c.name;
+        const radius = isSelected ? 7.5 : (count >= 25 ? 5.8 : 4.2);
+
+        return `
+          <g class="city-pin ${isSelected ? "active" : ""}" onclick="selectMapCity(${jsArg(c.name)})">
+            <circle class="pin-pulse" cx="${c.x}" cy="${c.y}" r="${radius}" fill="none" stroke="#F7E29C" stroke-width="2" opacity="${isSelected ? 0.95 : 0}" />
+            <circle cx="${c.x}" cy="${c.y}" r="${radius + 3.5}" fill="rgba(212,175,55,0.24)" />
+            <circle cx="${c.x}" cy="${c.y}" r="${radius}" fill="${isSelected ? "#F7E29C" : "#D4AF37"}" stroke="#060D1D" stroke-width="1.5" />
+            ${(isSelected || count >= 20) ? `
+              <text x="${c.x}" y="${c.y - radius - 6}" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800"
+                    style="text-shadow: 0 2px 6px rgba(0,0,0,0.95); pointer-events: none;">
+                ${c.name.split("/")[0]}
+              </text>
+            ` : ""}
+          </g>
+        `;
+      }).join("");
+
+      updateCityPreviewBar();
+    }
+
+    window.selectMapCity = function (cityName) {
+      state.ui.selectedMapCity = cityName;
+      renderHeroAndMap();
+    };
+
+    function updateCityPreviewBar() {
+      const cityName = state.ui.selectedMapCity;
+      const cityFacs = state.facilities.filter(f => f.city === cityName);
+      const prioA = cityFacs.filter(f => f.priority === "A").length;
+      const activeLeads = cityFacs.filter(f => f.status !== "new" && f.status !== "excluded").length;
+
+      document.getElementById("previewCityName").textContent = cityName;
+      document.getElementById("previewCityBadge").textContent = `${cityFacs.length} منشأة`;
+      document.getElementById("previewCitySub").textContent = `أولوية A: ${prioA} • قيد المتابعة والتعاقد: ${activeLeads}`;
+    }
+
+    window.navigateToSelectedCity = function () {
+      state.ui.filterCity = state.ui.selectedMapCity;
+      state.ui.filterSector = "all";
+      state.ui.filterStatus = "all";
+      state.ui.filterPriority = "all";
+      state.ui.currentPage = 1;
+      switchTab("facilities");
+    };
+
+    function renderKPIs() {
+      const total = state.facilities.length;
+      const contacted = state.facilities.filter(f => f.status === "contacted").length;
+      const quoted = state.facilities.filter(f => f.status === "interested" || f.status === "quoted").length;
+      const contracted = state.facilities.filter(f => f.status === "contracted").length;
+      const totalEngaged = contacted + quoted + contracted;
+
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("statContacted").textContent = contacted;
+      document.getElementById("statQuoted").textContent = quoted;
+      document.getElementById("statContracted").textContent = contracted;
+
+      const pct = total > 0 ? Math.round((totalEngaged / total) * 100) : 0;
+      const circumference = 201.06;
+      const offset = circumference - (pct / 100) * circumference;
+
+      document.getElementById("progressRingCircle").style.strokeDashoffset = offset;
+      document.getElementById("progressPercentText").textContent = `${pct}%`;
+      document.getElementById("progressDetailText").textContent = `تغطية: ${totalEngaged} من ${total}`;
+    }
+
+    function renderSectorsGrid() {
+      const counts = {};
+      state.facilities.forEach(f => {
+        counts[f.sector] = (counts[f.sector] || 0) + 1;
+      });
+
+      document.getElementById("sectorsGrid").innerHTML = SECTORS_META.map(s => `
+        <button onclick="filterBySector(${jsArg(s.name)})" class="p-3 rounded-2xl surface-alt hover:border-gold-500/70 transition text-right flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-2xl bg-[var(--bg-surface-solid)] border border-[var(--border-color)] flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+            <i class="ph-fill ${escapeHtml(s.icon)} ${escapeHtml(s.color)} text-lg"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="font-extrabold text-xs truncate">${escapeHtml(s.name)}</p>
+            <p class="text-[11px] text-[var(--text-secondary)]">${counts[s.name] || 0} منشأة</p>
+          </div>
+        </button>
+      `).join("");
+    }
+
+    function renderQuickPriorityList() {
+      const topA = state.facilities.filter(f => f.priority === "A").slice(0, 4);
+      const container = document.getElementById("quickPriorityList");
+
+      if (topA.length === 0) {
+        container.innerHTML = `<p class="text-xs text-[var(--text-secondary)] py-4 text-center">لا توجد منشآت أولوية A حالياً.</p>`;
+        return;
+      }
+
+      container.innerHTML = topA.map(f => {
+        const st = STATUS_META[f.status] || STATUS_META.new;
+        return `
+          <div onclick="openFacilityDetail(${jsArg(f.id)})" class="p-3.5 rounded-2xl surface-alt hover:border-gold-500/60 cursor-pointer flex items-center justify-between gap-3 transition">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500/15 text-amber-600 dark:text-amber-300">A</span>
+                <h4 class="font-extrabold text-xs sm:text-sm truncate">${escapeHtml(f.name)}</h4>
+              </div>
+              <p class="text-[11px] text-[var(--text-secondary)] mt-0.5 truncate">${escapeHtml(f.city)} • ${escapeHtml(f.sector)} • ${escapeHtml(f.contactName || "إدارة الأمن")}</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-[10px] font-extrabold shrink-0 ${st.badge}">${st.label}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ==================== 11. FACILITIES DIRECTORY ====================
+    function getFilteredFacilities() {
+      const q = state.ui.searchQuery.trim().toLowerCase();
+
+      let list = state.facilities.filter(f => {
+        if (state.ui.filterCity !== "all" && f.city !== state.ui.filterCity) return false;
+        if (state.ui.filterSector !== "all" && f.sector !== state.ui.filterSector) return false;
+        if (state.ui.filterStatus !== "all") {
+          if (state.ui.filterStatus === "quoted_group") {
+            if (f.status !== "interested" && f.status !== "quoted") return false;
+          } else if (f.status !== state.ui.filterStatus) {
+            return false;
+          }
+        }
+        if (state.ui.filterPriority !== "all" && f.priority !== state.ui.filterPriority) return false;
+
+        if (q) {
+          const hay = `${f.name} ${f.city} ${f.sector} ${f.contactName || ""} ${f.mobile || ""} ${f.phone || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const prioOrder = { A: 1, B: 2, C: 3 };
+      list.sort((a, b) => {
+        if (state.ui.sortBy === "priority") return (prioOrder[a.priority] || 9) - (prioOrder[b.priority] || 9);
+        if (state.ui.sortBy === "name") return a.name.localeCompare(b.name, "ar");
+        if (state.ui.sortBy === "city") return a.city.localeCompare(b.city, "ar");
+        return Number(b.updatedAt || 0) - Number(a.updatedAt || 0);
+      });
+
+      return list;
+    }
+
+    function renderFacilitiesDirectory() {
+      const filtered = getFilteredFacilities();
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / state.ui.pageSize));
+      if (state.ui.currentPage > totalPages) state.ui.currentPage = totalPages;
+
+      const startIdx = (state.ui.currentPage - 1) * state.ui.pageSize;
+      const pageItems = filtered.slice(startIdx, startIdx + state.ui.pageSize);
+
+      document.getElementById("filteredTotalCount").textContent = total;
+      document.getElementById("paginationInfo").textContent = `صفحة ${state.ui.currentPage} من ${totalPages}`;
+
+      renderActiveFilterChips();
+
+      const grid = document.getElementById("facilitiesListGrid");
+      if (pageItems.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bento-card p-10 text-center space-y-2">
+            <i class="ph ph-magnifying-glass text-4xl text-[var(--text-muted)]"></i>
+            <h4 class="font-extrabold text-base">لا توجد منشآت مطابقة لخيارات البحث</h4>
+            <button onclick="resetAllFilters()" class="mt-2 px-5 py-2.5 rounded-full gold-gradient text-navy-950 font-black text-xs">إعادة ضبط الفلاتر</button>
+          </div>
+        `;
+      } else {
+        grid.innerHTML = pageItems.map(f => {
+          const st = STATUS_META[f.status] || STATUS_META.new;
+          const prioBadge = f.priority === "A"
+            ? "bg-amber-500/15 text-amber-600 dark:text-amber-300 border-amber-500/30"
+            : (f.priority === "B" ? "bg-sky-500/15 text-sky-600 dark:text-sky-300 border-sky-500/30" : "bg-slate-500/15 text-slate-600 dark:text-slate-300 border-slate-500/30");
+
+          return `
+            <div onclick="openFacilityDetail(${jsArg(f.id)})" class="bento-card !rounded-[26px] p-4 sm:p-5 cursor-pointer flex flex-col justify-between gap-3 group">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black border ${prioBadge}">أولوية ${escapeHtml(f.priority)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${st.badge}">${st.label}</span>
+                </div>
+
+                <h4 class="font-extrabold text-sm leading-snug group-hover:text-gold-600 dark:group-hover:text-gold-300 transition line-clamp-2">${escapeHtml(f.name)}</h4>
+
+                <div class="flex flex-wrap items-center gap-2 text-[11px] text-[var(--text-secondary)]">
+                  <span class="flex items-center gap-1"><i class="ph-fill ph-map-pin text-gold-500"></i> ${escapeHtml(f.city)}</span>
+                  <span>•</span>
+                  <span class="flex items-center gap-1"><i class="ph-fill ph-briefcase text-gold-500"></i> ${escapeHtml(f.sector)}</span>
+                </div>
+
+                ${f.notes ? `<p class="text-[11px] text-gold-600 dark:text-gold-300/90 bg-gold-500/10 px-2.5 py-1 rounded-xl truncate"><i class="ph-fill ph-note"></i> ${escapeHtml(f.notes.split("\n").pop())}</p>` : ""}
+              </div>
+
+              <div class="pt-3 border-t border-[var(--border-color)] flex items-center justify-between text-xs">
+                <div class="truncate">
+                  <span class="font-bold block truncate">${escapeHtml(f.contactName || "مسؤول الأمن")}</span>
+                  <span class="text-[10px] text-[var(--text-muted)]">${escapeHtml(f.updatedBy || "النظام")}</span>
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
+                  <button onclick="openFacilityDetail(${jsArg(f.id)}, true)" class="w-9 h-9 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition" title="واتساب ذكي">
+                    <i class="ph-fill ph-whatsapp-logo text-base"></i>
+                  </button>
+                  <a href="tel:${escapeHtml(f.mobile || f.phone)}" onclick="logQuickCall(${jsArg(f.id)})" class="w-9 h-9 rounded-full surface-alt hover:border-gold-500 text-[var(--text-primary)] flex items-center justify-center transition" title="اتصال">
+                    <i class="ph-bold ph-phone text-base"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      renderPagination(totalPages);
+    }
+
+    function renderPagination(totalPages) {
+      const container = document.getElementById("paginationControls");
+      if (totalPages <= 1) {
+        container.innerHTML = "";
+        return;
+      }
+      const cur = state.ui.currentPage;
+      let html = `<button onclick="goToPage(${cur - 1})" ${cur === 1 ? "disabled" : ""} class="px-4 py-2 rounded-full bento-card text-xs font-extrabold disabled:opacity-40">السابق</button>`;
+      const start = Math.max(1, cur - 2);
+      const end = Math.min(totalPages, cur + 2);
+      for (let p = start; p <= end; p++) {
+        html += `<button onclick="goToPage(${p})" class="w-9 h-9 rounded-full text-xs font-black transition ${p === cur ? "gold-gradient text-navy-950 shadow" : "bento-card hover:border-gold-500"}">${p}</button>`;
+      }
+      html += `<button onclick="goToPage(${cur + 1})" ${cur === totalPages ? "disabled" : ""} class="px-4 py-2 rounded-full bento-card text-xs font-extrabold disabled:opacity-40">التالي</button>`;
+      container.innerHTML = html;
+    }
+
+    window.goToPage = function (p) {
+      state.ui.currentPage = p;
+      renderFacilitiesDirectory();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.handleSearchInput = function () {
+      const val = document.getElementById("facilitySearchInput").value;
+      state.ui.searchQuery = val;
+      state.ui.currentPage = 1;
+      document.getElementById("clearSearchBtn").classList.toggle("hidden", !val);
+      renderFacilitiesDirectory();
+    };
+
+    window.clearSearch = function () {
+      document.getElementById("facilitySearchInput").value = "";
+      state.ui.searchQuery = "";
+      state.ui.currentPage = 1;
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      renderFacilitiesDirectory();
+    };
+
+    function renderActiveFilterChips() {
+      const chips = [];
+      if (state.ui.filterCity !== "all") chips.push({ key: "filterCity", label: `المدينة: ${state.ui.filterCity}` });
+      if (state.ui.filterSector !== "all") chips.push({ key: "filterSector", label: `القطاع: ${state.ui.filterSector}` });
+      if (state.ui.filterPriority !== "all") chips.push({ key: "filterPriority", label: `الأولوية: ${state.ui.filterPriority}` });
+      if (state.ui.filterStatus !== "all") {
+        const lbl = state.ui.filterStatus === "quoted_group" ? "مهتم / عرض سعر" : (STATUS_META[state.ui.filterStatus]?.label || state.ui.filterStatus);
+        chips.push({ key: "filterStatus", label: `الحالة: ${lbl}` });
+      }
+
+      const badge = document.getElementById("activeFilterCount");
+      badge.textContent = chips.length;
+      badge.classList.toggle("hidden", chips.length === 0);
+
+      document.getElementById("activeFilterChips").innerHTML = chips.map(c => `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/35 text-xs font-extrabold text-gold-700 dark:text-gold-300">
+          <span>${c.label}</span>
+          <button onclick="removeSingleFilter(${jsArg(c.key)})" class="hover:text-red-500"><i class="ph-bold ph-x"></i></button>
+        </span>
+      `).join("");
+    }
+
+    window.removeSingleFilter = function (key) {
+      state.ui[key] = "all";
+      state.ui.currentPage = 1;
+      renderFacilitiesDirectory();
+    };
+
+    window.resetAllFilters = function () {
+      state.ui.searchQuery = "";
+      state.ui.filterCity = "all";
+      state.ui.filterSector = "all";
+      state.ui.filterStatus = "all";
+      state.ui.filterPriority = "all";
+      state.ui.sortBy = "recent";
+      state.ui.currentPage = 1;
+      document.getElementById("facilitySearchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      closeModal("filterSheetBackdrop");
+      renderFacilitiesDirectory();
+    };
+
+    window.filterBySector = function (sectorName) {
+      state.ui.filterSector = sectorName;
+      state.ui.filterCity = "all";
+      state.ui.filterStatus = "all";
+      state.ui.filterPriority = "all";
+      state.ui.currentPage = 1;
+      switchTab("facilities");
+    };
+
+    window.filterByQuick = function (mode) {
+      state.ui.filterCity = "all";
+      state.ui.filterSector = "all";
+      state.ui.filterPriority = mode === "priorityA" ? "A" : "all";
+      if (mode === "contacted") state.ui.filterStatus = "contacted";
+      else if (mode === "quoted") state.ui.filterStatus = "quoted_group";
+      else if (mode === "contracted") state.ui.filterStatus = "contracted";
+      else state.ui.filterStatus = "all";
+      state.ui.currentPage = 1;
+      switchTab("facilities");
+    };
+
+    window.openFilterSheet = function () {
+      document.getElementById("filterCitySelect").value = state.ui.filterCity;
+      document.getElementById("filterSectorSelect").value = state.ui.filterSector;
+      document.getElementById("filterStatusSelect").value = state.ui.filterStatus;
+      document.getElementById("filterPrioritySelect").value = state.ui.filterPriority;
+      document.getElementById("filterSortSelect").value = state.ui.sortBy;
+      openModal("filterSheetBackdrop");
+    };
+
+    window.applyFiltersFromSheet = function () {
+      state.ui.filterCity = document.getElementById("filterCitySelect").value;
+      state.ui.filterSector = document.getElementById("filterSectorSelect").value;
+      state.ui.filterStatus = document.getElementById("filterStatusSelect").value;
+      state.ui.filterPriority = document.getElementById("filterPrioritySelect").value;
+      state.ui.sortBy = document.getElementById("filterSortSelect").value;
+      state.ui.currentPage = 1;
+      closeModal("filterSheetBackdrop");
+      renderFacilitiesDirectory();
+    };
+
+    // ==================== 12. FACILITY DETAIL SHEET & SMART WHATSAPP ====================
+    window.openFacilityDetail = function (facilityId, focusWhatsapp = false) {
+      state.ui.activeFacilityId = facilityId;
+      refreshOpenFacilitySheet();
+      openModal("facilityDetailBackdrop");
+      if (focusWhatsapp) {
+        setTimeout(() => document.getElementById("detailWhatsappMessage").focus(), 250);
+      }
+    };
+
+    function refreshOpenFacilitySheet() {
+      const f = state.facilities.find(item => item.id === state.ui.activeFacilityId);
+      if (!f) return;
+
+      document.getElementById("detailFacilityName").textContent = f.name;
+      document.getElementById("detailPriorityBadge").textContent = `أولوية ${escapeHtml(f.priority)}`;
+      document.getElementById("detailCitySector").textContent = `${f.city} • ${f.sector}`;
+      document.getElementById("detailLastUpdatedBy").textContent = `آخر تحديث بواسطة: ${f.updatedBy || "النظام"}`;
+
+      document.getElementById("detailContactName").textContent = f.contactName || "غير محدد";
+      document.getElementById("detailContactRole").textContent = f.contactRole || "مسؤول الأمن / المرافق";
+      document.getElementById("detailMobile").textContent = f.mobile || "--";
+      document.getElementById("detailPhone").textContent = f.phone || "--";
+      document.getElementById("detailEmail").textContent = f.email || "--";
+
+      document.getElementById("detailCallBtn").href = "tel:" + String(f.mobile || f.phone || "").replace(/[^\d+]/g, "");
+      document.getElementById("detailEmailBtn").href = "mailto:" + String(f.email || "").replace(/[^\w.@\-+]/g, "");
+      document.getElementById("detailWebsiteLink").href = safeUrl(f.website);
+      document.getElementById("detailNotesHistory").textContent = f.notes && f.notes.trim() ? f.notes : "لا توجد ملاحظات مسجلة بعد.";
+
+      document.getElementById("detailWhatsappMessage").value = buildPersonalizedWhatsapp(f);
+      renderDetailStatusButtons(f.status);
+      // Notes are written back to the facility record, so they follow the
+      // same admin only rule as the rest of the facility editing.
+      const noteInput = document.getElementById("detailNoteInput");
+      const noteButton = document.getElementById("detailNoteBtn");
+      if (noteInput) noteInput.disabled = !canManageFacilities();
+      if (noteButton) noteButton.classList.toggle("hidden", !canManageFacilities());
+    }
+
+    function buildPersonalizedWhatsapp(f) {
+      const tpl = state.settings.whatsappTemplate || DEFAULT_WHATSAPP_TEMPLATE;
+      return tpl
+        .replace(/\{manager\}/g, f.contactName || "الأستاذ الفاضل")
+        .replace(/\{company_name\}/g, f.name)
+        .replace(/\{city\}/g, f.city)
+        .replace(/\{sender\}/g, state.settings.userName || "فريق التطوير")
+        .replace(/\{company\}/g, state.settings.companyName || "الفريق الأمني");
+    }
+
+    window.resetDetailWhatsappText = function () {
+      const f = state.facilities.find(item => item.id === state.ui.activeFacilityId);
+      if (f) {
+        document.getElementById("detailWhatsappMessage").value = buildPersonalizedWhatsapp(f);
+        showToast("تمت استعادة قالب الرسالة المخصص", "info");
+      }
+    };
+
+    window.toggleSmartWhatsappBox = function () {
+      const box = document.getElementById("smartWhatsappComposer");
+      box.classList.toggle("ring-2");
+      box.classList.toggle("ring-emerald-500");
+      document.getElementById("detailWhatsappMessage").focus();
+    };
+
+    window.copyWhatsappMessage = function () {
+      copyTextToClipboard(document.getElementById("detailWhatsappMessage").value);
+      showToast("تم نسخ رسالة الواتساب بنجاح", "success");
+    };
+
+    window.sendSmartWhatsapp = async function () {
+      const f = state.facilities.find(item => item.id === state.ui.activeFacilityId);
+      if (!f) return;
+
+      const msg = document.getElementById("detailWhatsappMessage").value.trim();
+      const cleanPhone = String(f.mobile || f.phone || "").replace(/\D/g, "");
+      const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
+
+      f.status = "contacted";
+      await persistFacility(f);
+      renderDetailStatusButtons("contacted");
+
+      await recordActivity("whatsapp", `تواصل واتساب ذكي مع ${f.name}`, `أرسل ${state.settings.userName} عرض الفريق الأمني إلى ${f.contactName || cleanPhone}`);
+      showToast("تم فتح واتساب ومزامنة التواصل مع الفريق!", "success");
+
+      window.open(waUrl, "_blank", "noopener");
+    };
+
+    window.logFacilityAction = async function (actionType) {
+      const f = state.facilities.find(item => item.id === state.ui.activeFacilityId);
+      if (!f) return;
+      const label = actionType === "call" ? "اتصال هاتفي مباشر" : "مراسلة عبر البريد الإلكتروني";
+      await recordActivity("status", `${label} — ${f.name}`, `التواصل مع ${f.contactName || "المسؤول"} (${f.city})`);
+    };
+
+    window.logQuickCall = async function (facilityId) {
+      const f = state.facilities.find(item => item.id === facilityId);
+      if (!f) return;
+      await recordActivity("status", `اتصال سريع — ${f.name}`, `رقم الهاتف: ${f.mobile || f.phone}`);
+    };
+
+    function renderDetailStatusButtons(currentStatus) {
+      const canWrite = canManageFacilities();
+      const container = document.getElementById("detailStatusButtons");
+      if (!container) return;
+      container.innerHTML = Object.entries(STATUS_META).map(([key, meta]) => {
+        const active = key === currentStatus;
+        const handler = canWrite ? `onclick="changeFacilityStatus(${jsArg(key)})"` : `disabled`;
+        const tone = active
+          ? "gold-gradient text-navy-950 border-gold-400 shadow"
+          : "surface-alt hover:border-gold-500/50";
+        return `
+          <button ${handler} class="py-2 px-2.5 rounded-full text-[11px] font-extrabold border transition text-center ${tone} ${canWrite ? "" : "opacity-50 cursor-not-allowed"}">
+            ${escapeHtml(meta.label)}
+          </button>
+        `;
+      }).join("");
+    }
+
+    window.changeFacilityStatus = async function (newStatus) {
+      const f = state.facilities.find(item => item.id === state.ui.activeFacilityId);
+      if (!f || f.status === newStatus) return;
+
+      f.status = newStatus;
+      await persistFacility(f);
+      refreshOpenFacilitySheet();
+
+      const label = STATUS_META[newStatus]?.label || newStatus;
+      await recordActivity("status", `تحديث حالة: ${f.name}`, `غيّر ${state.settings.userName} الحالة إلى «${label}»`);
+      showToast(`تم تحديث الحالة ومزامنتها: ${label}`, "success");
+    };
+
+    window.appendFacilityNote = async function () {
+      const f = state.facilities.find(item => item.id === state.ui.activeFacilityId);
+      if (!f) return;
+
+      const rawNote = document.getElementById("detailNoteInput").value.trim();
+      if (!rawNote) return;
+
+      const actor = state.settings.userName || "موظف الفريق";
+      const timeTag = new Date().toLocaleDateString("ar-SA-u-ca-gregory", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+      const formattedEntry = `[${actor} - ${timeTag}]: ${rawNote}`;
+
+      f.notes = f.notes && f.notes.trim() ? `${f.notes.trim()}\n${formattedEntry}` : formattedEntry;
+      document.getElementById("detailNoteInput").value = "";
+
+      await persistFacility(f);
+      refreshOpenFacilitySheet();
+
+      await recordActivity("note", `ملاحظة جديدة على: ${f.name}`, formattedEntry);
+      showToast("تم حفظ الملاحظة ومزامنتها مع الفريق!", "success");
+    };
+
+    window.createTaskForCurrentFacility = function () {
+      const f = state.facilities.find(item => item.id === state.ui.activeFacilityId);
+      closeModal("facilityDetailBackdrop");
+      switchTab("tasks");
+      if (f) {
+        document.getElementById("taskFacilitySelect").value = f.id;
+        document.getElementById("taskTitleInput").value = `متابعة عرض الحراسات الأمنية — ${f.name}`;
+        document.getElementById("taskTitleInput").focus();
+      }
+    };
+
+    // ==================== 13. ADD / EDIT / DELETE FACILITY ====================
+    function populateFormSelects() {
+      const cityOptions = CITIES_META.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join("");
+      const sectorOptions = SECTORS_META.map(s => `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)}</option>`).join("");
+
+      document.getElementById("formCity").innerHTML = cityOptions;
+      document.getElementById("formSector").innerHTML = sectorOptions;
+
+      document.getElementById("filterCitySelect").innerHTML = `<option value="all">جميع المدن</option>` + cityOptions;
+      document.getElementById("filterSectorSelect").innerHTML = `<option value="all">جميع القطاعات</option>` + sectorOptions;
+    }
+
+    window.openAddFacilityModal = function () {
+      document.getElementById("facilityFormTitle").textContent = "إضافة منشأة جديدة";
+      document.getElementById("formFacilityId").value = "";
+      document.getElementById("formName").value = "";
+      document.getElementById("formCity").value = "الرياض";
+      document.getElementById("formSector").value = "المستشفيات";
+      document.getElementById("formPriority").value = "A";
+      document.getElementById("formStatus").value = "new";
+      document.getElementById("formContactName").value = "";
+      document.getElementById("formContactRole").value = "";
+      document.getElementById("formMobile").value = "";
+      document.getElementById("formPhone").value = "";
+      document.getElementById("formEmail").value = "";
+      document.getElementById("formWebsite").value = "";
+      openModal("facilityFormBackdrop");
+    };
+
+    window.openEditCurrentFacility = function () {
+      const f = state.facilities.find(item => item.id === state.ui.activeFacilityId);
+      if (!f) return;
+
+      closeModal("facilityDetailBackdrop");
+      document.getElementById("facilityFormTitle").textContent = "تعديل بيانات المنشأة";
+      document.getElementById("formFacilityId").value = f.id;
+      document.getElementById("formName").value = f.name;
+      document.getElementById("formCity").value = f.city;
+      document.getElementById("formSector").value = f.sector;
+      document.getElementById("formPriority").value = f.priority;
+      document.getElementById("formStatus").value = f.status;
+      document.getElementById("formContactName").value = f.contactName || "";
+      document.getElementById("formContactRole").value = f.contactRole || "";
+      document.getElementById("formMobile").value = f.mobile || "";
+      document.getElementById("formPhone").value = f.phone || "";
+      document.getElementById("formEmail").value = f.email || "";
+      document.getElementById("formWebsite").value = f.website || "";
+      openModal("facilityFormBackdrop");
+    };
+
+    window.handleSaveFacilityForm = async function (e) {
+      e.preventDefault();
+      const existingId = document.getElementById("formFacilityId").value;
+      const isEdit = Boolean(existingId);
+      const existingObj = isEdit ? state.facilities.find(x => x.id === existingId) : null;
+
+      const facilityObj = {
+        id: existingId || `fac_${Date.now()}`,
+        name: document.getElementById("formName").value.trim(),
+        city: document.getElementById("formCity").value,
+        sector: document.getElementById("formSector").value,
+        priority: document.getElementById("formPriority").value,
+        status: document.getElementById("formStatus").value,
+        contactName: document.getElementById("formContactName").value.trim(),
+        contactRole: document.getElementById("formContactRole").value.trim(),
+        mobile: document.getElementById("formMobile").value.trim(),
+        phone: document.getElementById("formPhone").value.trim(),
+        email: document.getElementById("formEmail").value.trim(),
+        website: document.getElementById("formWebsite").value.trim(),
+        notes: existingObj?.notes || "",
+        updatedBy: state.settings.userName || "موظف الفريق",
+        updatedAt: Date.now()
+      };
+
+      await persistFacility(facilityObj);
+      closeModal("facilityFormBackdrop");
+
+      await recordActivity(
+        "status",
+        isEdit ? `تعديل منشأة: ${facilityObj.name}` : `إضافة منشأة جديدة: ${facilityObj.name}`,
+        `${facilityObj.city} • ${facilityObj.sector} • بواسطة ${facilityObj.updatedBy}`
+      );
+      showToast(isEdit ? "تم تحديث المنشأة ومزامنتها" : "تمت إضافة المنشأة ومزامنتها", "success");
+    };
+
+    window.deleteCurrentFacility = function () {
+      const f = state.facilities.find(item => item.id === state.ui.activeFacilityId);
+      if (!f) return;
+
+      showConfirmDialog(
+        "حذف المنشأة",
+        `هل أنت متأكد من حذف «${f.name}» من قاعدة البيانات المشتركة؟`,
+        async () => {
+          closeModal("facilityDetailBackdrop");
+          await removeFacility(f.id);
+          await recordActivity("status", `حذف منشأة: ${f.name}`, `${f.city} • بواسطة ${state.settings.userName}`);
+          showToast("تم حذف المنشأة", "info");
+        }
+      );
+    };
+
+    // ==================== 14. SHARED TASKS MANAGEMENT ====================
+    function populateTaskFacilityDropdown() {
+      const sel = document.getElementById("taskFacilitySelect");
+      const currentVal = sel.value;
+      const options = state.facilities.slice(0, 80).map(f => `<option value="${escapeHtml(f.id)}">${escapeHtml(f.name)} (${escapeHtml(f.city)})</option>`).join("");
+      sel.innerHTML = `<option value="">-- مهمة عامة --</option>` + options;
+      if (currentVal) sel.value = currentVal;
+    }
+
+    window.handleAddTask = async function (e) {
+      e.preventDefault();
+      const title = document.getElementById("taskTitleInput").value.trim();
+      if (!title) return;
+
+      const facId = document.getElementById("taskFacilitySelect").value;
+      const fac = state.facilities.find(f => f.id === facId);
+      const due = document.getElementById("taskDueInput").value.trim() || "اليوم";
+      const priority = document.getElementById("taskPrioritySelect").value;
+
+      const task = {
+        id: `task_${Date.now()}`,
+        title,
+        facilityId: facId || "",
+        facilityName: fac ? fac.name : "مهمة عامة",
+        due,
+        priority,
+        completed: false,
+        createdBy: state.settings.userName || "موظف الفريق",
+        createdAt: Date.now()
+      };
+
+      await persistTask(task);
+      document.getElementById("taskTitleInput").value = "";
+      document.getElementById("taskDueInput").value = "";
+
+      await recordActivity("task", `مهمة جديدة: ${task.title}`, `المنشأة: ${task.facilityName} • بواسطة ${task.createdBy}`);
+      showToast("تمت إضافة المهمة ومزامنتها مع الفريق", "success");
+    };
+
+    window.switchTaskSubTab = function (tab) {
+      state.ui.taskSubTab = tab;
+      const pendingBtn = document.getElementById("tabTasksPending");
+      const compBtn = document.getElementById("tabTasksCompleted");
+
+      if (tab === "pending") {
+        pendingBtn.className = "px-4 py-2 rounded-full font-extrabold text-xs bg-navy-900 text-gold-300 border border-gold-500/40 transition";
+        compBtn.className = "px-4 py-2 rounded-full font-extrabold text-xs surface-alt text-[var(--text-secondary)] transition";
+      } else {
+        compBtn.className = "px-4 py-2 rounded-full font-extrabold text-xs bg-navy-900 text-gold-300 border border-gold-500/40 transition";
+        pendingBtn.className = "px-4 py-2 rounded-full font-extrabold text-xs surface-alt text-[var(--text-secondary)] transition";
+      }
+      renderTasks();
+    };
+
+    function renderTasks() {
+      const pending = state.tasks.filter(t => !t.completed);
+      const completed = state.tasks.filter(t => t.completed);
+
+      document.getElementById("pendingTasksCountLabel").textContent = pending.length;
+      document.getElementById("completedTasksCountLabel").textContent = completed.length;
+
+      const list = state.ui.taskSubTab === "pending" ? pending : completed;
+      const container = document.getElementById("tasksListContainer");
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bento-card p-8 text-center space-y-1.5">
+            <i class="ph ph-check-circle text-3xl text-gold-500"></i>
+            <p class="font-extrabold text-sm">${state.ui.taskSubTab === "pending" ? "لا توجد مهام جارية حالياً" : "لا توجد مهام مكتملة بعد"}</p>
+          </div>
+        `;
+        return;
+      }
+
+      const prioMap = {
+        urgent: { label: "عاجلة 🔥", cls: "bg-rose-500/15 text-rose-600 dark:text-rose-300" },
+        medium: { label: "متوسطة ⚡", cls: "bg-amber-500/15 text-amber-600 dark:text-amber-300" },
+        normal: { label: "عادية 📌", cls: "bg-sky-500/15 text-sky-600 dark:text-sky-300" }
+      };
+
+      container.innerHTML = list.map(t => {
+        const p = prioMap[t.priority] || prioMap.medium;
+        return `
+          <div class="bento-card !rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div class="flex items-start gap-3 min-w-0">
+              <button onclick="toggleTaskComplete(${jsArg(t.id)})" class="mt-0.5 w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition ${
+                t.completed ? "bg-emerald-500 border-emerald-500 text-white" : "border-gold-500/60 hover:border-gold-500"
+              }">
+                ${t.completed ? '<i class="ph-bold ph-check text-xs"></i>' : ""}
+              </button>
+              <div class="min-w-0">
+                <h4 class="font-extrabold text-sm ${t.completed ? "line-through opacity-60" : ""}">${escapeHtml(t.title)}</h4>
+                <div class="flex flex-wrap items-center gap-2 mt-1 text-[11px] text-[var(--text-secondary)]">
+                  <span class="px-2.5 py-0.5 rounded-full font-extrabold ${p.cls}">${p.label}</span>
+                  <span><i class="ph ph-buildings text-gold-500"></i> ${escapeHtml(t.facilityName)}</span>
+                  <span>• <i class="ph ph-clock text-gold-500"></i> ${escapeHtml(t.due)}</span>
+                  <span>• <i class="ph ph-user text-gold-500"></i> ${escapeHtml(t.createdBy || "الفريق")}</span>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="deleteTaskItem(${jsArg(t.id)})" class="w-9 h-9 rounded-full surface-alt text-red-500 hover:bg-red-500/10 flex items-center justify-center shrink-0" title="حذف المهمة">
+              <i class="ph-bold ph-trash"></i>
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.toggleTaskComplete = async function (taskId) {
+      const t = state.tasks.find(item => item.id === taskId);
+      if (!t) return;
+      t.completed = !t.completed;
+      await persistTask(t);
+      await recordActivity("task", t.completed ? `إنجاز مهمة: ${t.title}` : `إعادة فتح مهمة: ${t.title}`, `بواسطة ${state.settings.userName}`);
+      showToast(t.completed ? "أحسنت! تم إتمام المهمة ومزامنتها" : "تمت إعادة فتح المهمة", "success");
+    };
+
+    window.deleteTaskItem = async function (taskId) {
+      await removeTask(taskId);
+      showToast("تم حذف المهمة", "info");
+    };
+
+    // ==================== 15. SHARED ACTIVITY LOGS ====================
+    window.setActivityFilter = function (filterType) {
+      state.ui.activityFilter = filterType;
+      document.querySelectorAll(".act-filter-btn").forEach(btn => {
+        const active = btn.getAttribute("data-act-filter") === filterType;
+        btn.className = active
+          ? "act-filter-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-navy-900 text-gold-300"
+          : "act-filter-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold surface-alt";
+      });
+      renderActivities();
+    };
+
+    function renderActivities() {
+      const list = state.ui.activityFilter === "all"
+        ? state.logs
+        : state.logs.filter(a => a.type === state.ui.activityFilter);
+
+      const container = document.getElementById("activityTimeline");
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-xs text-[var(--text-secondary)] text-center py-8">لا توجد أنشطة مسجلة في هذا التصنيف.</p>`;
+        return;
+      }
+
+      const iconMap = {
+        whatsapp: { icon: "ph-whatsapp-logo", bg: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" },
+        status: { icon: "ph-arrows-left-right", bg: "bg-gold-500/15 text-gold-600 dark:text-gold-400" },
+        task: { icon: "ph-check-circle", bg: "bg-sky-500/15 text-sky-600 dark:text-sky-400" },
+        note: { icon: "ph-notepad", bg: "bg-purple-500/15 text-purple-600 dark:text-purple-400" }
+      };
+
+      container.innerHTML = list.slice(0, 75).map(a => {
+        const meta = iconMap[a.type] || iconMap.status;
+        const timeStr = new Intl.DateTimeFormat("ar-SA-u-ca-gregory", {
+          hour: "2-digit", minute: "2-digit", day: "numeric", month: "short"
+        }).format(new Date(Number(a.timestamp) || Date.now()));
+
+        return `
+          <div class="p-3.5 rounded-2xl surface-alt flex items-start gap-3">
+            <div class="w-9 h-9 rounded-2xl ${meta.bg} flex items-center justify-center shrink-0 mt-0.5">
+              <i class="ph-fill ${meta.icon} text-lg"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-extrabold text-xs sm:text-sm truncate">${escapeHtml(a.title)}</h4>
+                <span class="text-[10px] text-[var(--text-muted)] shrink-0">${timeStr}</span>
+              </div>
+              <p class="text-xs text-[var(--text-secondary)] mt-0.5 leading-relaxed">${escapeHtml(a.detail || "")}</p>
+              ${a.actor ? `<span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-gold-500/10 text-[10px] font-bold text-gold-600 dark:text-gold-300">المنفذ: ${escapeHtml(a.actor)}</span>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateBadges() {
+      const pendingTasks = state.tasks.filter(t => !t.completed).length;
+      const navBadge = document.getElementById("navTasksBadge");
+      navBadge.textContent = pendingTasks;
+      navBadge.classList.toggle("hidden", pendingTasks === 0);
+
+      document.getElementById("notifBadge").textContent = Math.min(99, state.logs.length);
+    }
+
+    // ==================== 16. SHARED NOTEPAD, SETTINGS & CSV EXPORT ====================
+    let quickNoteDebounce = null;
+    document.getElementById("quickNoteInput").addEventListener("input", () => {
+      document.getElementById("quickNoteSavedStatus").textContent = "جاري الحفظ...";
+      clearTimeout(quickNoteDebounce);
+      quickNoteDebounce = setTimeout(() => saveQuickNote(false), 1200);
+    });
+
+    window.saveQuickNote = async function (showAlert = false) {
+      const text = document.getElementById("quickNoteInput").value;
+      state.settings.quickNote = text;
+      saveLocalCache();
+      document.getElementById("quickNoteSavedStatus").textContent = "متزامنة سحابياً ✓";
+
+      if (state.apiUrl) {
+        await postToManagedApi({ action: "upsertMeta", key: "shared_notepad", value: text });
+      }
+      if (showAlert) showToast("تم حفظ ومزامنة المفكرة المشتركة", "success");
+    };
+
+    window.saveProfileSettings = function () {
+      state.settings.userName = document.getElementById("settingUserName").value.trim() || "مدير العمليات";
+      state.settings.companyName = document.getElementById("settingCompanyName").value.trim() || "الفريق الأمني";
+      state.settings.whatsappTemplate = document.getElementById("settingWhatsappTemplate").value.trim() || DEFAULT_WHATSAPP_TEMPLATE;
+
+      saveLocalCache();
+      syncSettingsToUI();
+      showToast("تم حفظ بيانات الموظف وقالب الواتساب", "success");
+    };
+
+    window.exportFacilitiesToCSV = function () {
+      const headers = ["المعرف", "اسم المنشأة", "المدينة", "القطاع", "الأولوية", "حالة المتابعة", "اسم المسؤول", "المنصب", "الجوال", "الهاتف", "البريد الإلكتروني", "الملاحظات", "آخر تحديث بواسطة"];
+      const rows = state.facilities.map(f => [
+        f.id,
+        f.name,
+        f.city,
+        f.sector,
+        f.priority,
+        STATUS_META[f.status]?.label || f.status,
+        f.contactName || "",
+        f.contactRole || "",
+        f.mobile || "",
+        f.phone || "",
+        f.email || "",
+        (f.notes || "").replace(/\n/g, " | "),
+        f.updatedBy || ""
+      ]);
+
+      const csvContent = "\uFEFF" + [headers, ...rows]
+        .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(","))
+        .join("\n");
+
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `AlFareeq_AlAmni_CRM_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast(`تم تصدير ${state.facilities.length} منشأة إلى ملف Excel CSV`, "success");
+    };
+
+
+    // ==================== 17. NAVIGATION, MODALS & UTILITIES ====================
+
+    // Signs the session out on the server: the stored session is revoked so
+    // the token cannot be replayed.
+    window.lockPlatformNow = async function () {
+      try {
+        if (authToken) await apiRequest("/auth/logout", { method: "POST" });
+      } catch (err) { console.error("logout failed", err); }
+      authToken = null;
+      currentUser = null;
+      state.ui.role = null;
+      state.facilities = [];
+      state.tasks = [];
+      state.logs = [];
+      applyRoleVisibility();
+      document.getElementById("authOverlay").classList.remove("hidden");
+      showToast("تم تسجيل الخروج", "success");
+    };
+    window.switchTab = function (tabName) {
+      state.ui.activeTab = tabName;
+      ["home", "facilities", "tasks", "activity", "settings", "admin"].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tabName);
+      });
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const isActive = btn.getAttribute("data-nav") === tabName;
+        btn.className = isActive
+          ? "nav-btn relative flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-full text-navy-950 gold-gradient font-black transition shadow"
+          : "nav-btn relative flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-full text-slate-300 hover:text-white transition";
+      });
+
+      if (tabName === "facilities") renderFacilitiesDirectory();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.openModal = function (id) {
+      document.getElementById(id).classList.add("open");
+    };
+
+    window.closeModal = function (id) {
+      document.getElementById(id).classList.remove("open");
+    };
+
+    window.closeSheetOnBackdrop = function (e, id) {
+      if (e.target.id === id) closeModal(id);
+    };
+
+    function showConfirmDialog(title, message, onConfirm) {
+      document.getElementById("confirmDialogTitle").textContent = title;
+      document.getElementById("confirmDialogMessage").textContent = message;
+      document.getElementById("confirmDialogYesBtn").onclick = () => {
+        closeModal("confirmDialogBackdrop");
+        onConfirm();
+      };
+      openModal("confirmDialogBackdrop");
+    }
+
+    function copyTextToClipboard(text) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+
+      const borderClass = type === "success"
+        ? "border-emerald-500/50 bg-navy-900 text-white"
+        : "border-gold-500/50 bg-navy-900 text-gold-300";
+
+      const iconClass = type === "success" ? "ph-fill ph-check-circle text-emerald-400" : "ph-fill ph-info text-gold-400";
+
+      toast.className = `pointer-events-auto px-4 py-3 rounded-full border ${borderClass} shadow-2xl flex items-center gap-2.5 text-xs font-extrabold transition-all duration-300`;
+      toast.innerHTML = `<i class="${iconClass} text-lg shrink-0"></i><span>${escapeHtml(message)}</span>`;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(-10px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Embeds a value inside an inline event handler attribute. JSON.stringify
+    // applies the JavaScript string rules and escapeHtml keeps the result
+    // inside the HTML attribute, so imported data can never break out.
+    function jsArg(value) {
+      return escapeHtml(JSON.stringify(String(value ?? "")));
+    }
+
+    // Only http(s) links are allowed. A "javascript:" URL coming from an
+    // imported spreadsheet would otherwise run when the link is clicked.
+    function safeUrl(value) {
+      const raw = String(value ?? "").trim();
+      if (!raw) return "#";
+      return /^(https?:\/\/|mailto:|tel:)/i.test(raw) ? raw : "#";
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
