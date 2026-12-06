@@ -1,0 +1,24 @@
+name: Unzip project
+on:
+  workflow_dispatch:
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract archive
+        run: |
+          unzip -o AlFareeq_Admin_App_fixed.zip -d extracted
+          shopt -s dotglob
+          mv extracted/* .
+          rmdir extracted
+          rm -f AlFareeq_Admin_App_fixed.zip
+      - name: Commit files
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Extract project files" || echo "nothing to commit"
+          git push
